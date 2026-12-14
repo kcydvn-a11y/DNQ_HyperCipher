@@ -7,13 +7,16 @@
 **🌐 [Phiên bản tiếng Việt](README.md)**
 
 **Encrypt files and folders on your own machine — no Internet, no server, no account.**
+DNA-inspired multi-layer design · standard cryptographic core · detects, repairs and quarantines tampered files.
 
-![Version](https://img.shields.io/badge/Version-10.1%2B-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-10.1-blue?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![KDF](https://img.shields.io/badge/KDF-Argon2id-green?style=for-the-badge)
+![AEAD](https://img.shields.io/badge/AEAD-ChaCha20--Poly1305%20%2B%20AES--256--GCM--SIV-purple?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/100%25-Offline-orange?style=for-the-badge)
 
-**[⬇️ Download the .exe](../../releases)** · **[🛡️ Anti-ransomware](#-anti-ransomware--plain-english)** · **[✨ Features](#-core-features)** · **[🔐 Honest security](#-honest-security-notes)**
+**[⬇️ Download the .exe](../../releases)** · **[🛡️ Ransomware?](#-ransomware--read-this-first)** · **[✨ Features](#-core-features)** · **[⏰ Auto schedule](#-scheduled-auto-encryption--gmail-key-delivery)** · **[🔐 Honest security](#-honest-security-notes)**
 
 <br>
 
@@ -23,179 +26,177 @@
 
 ---
 
-## 🛡️ ANTI-RANSOMWARE — PLAIN ENGLISH
+## 🛡️ RANSOMWARE — READ THIS FIRST
 
-### What does ransomware usually do?
+> Common question: *“If ransomware hits my PC, can it read, delete, or re-encrypt my offline DNQ files?”*
 
-Most ransomware does **not** crack your encryption app. It does three simple steps:
+### What ransomware usually does
+
+Most strains do **not** break your encryption app. Typical steps:
 
 1. **Copy** your files  
-2. **Encrypt its own copies** with *its* keys  
-3. **Delete or overwrite the originals** → you only have files locked by the attacker, then a ransom note  
+2. **Encrypt their copy** with *their* key  
+3. **Delete or overwrite** the originals so you cannot open them without paying  
 
-### How is a DNA Hyper Cipher `.dnq` different?
+They run with **your Windows privileges** (or higher if elevated). No ordinary user-mode app can **absolutely** block delete/overwrite on your own disk without OS features (Controlled Folder Access) or a kernel driver.
 
-| Question | Short answer |
-|----------|----------------|
-| Can ransomware **read** the data inside a `.dnq`? | **No** (without your password + keyfile / recovery). It is already standard AEAD ciphertext (Argon2id + two AEAD layers). |
-| What if ransomware **encrypts the `.dnq` again**? | Usually it only **damages the package** — it still **cannot** recover your original content. The real danger is **delete / overwrite** of the `.dnq` file. |
-| Does the app **block 100%** of delete/copy on the PC? | **We do not claim 100%.** Without a kernel driver, a process running as **the same Windows user** can still override ACLs. This is a **strong obstacle + early warning**, not absolute immunity. |
+### What DNA Hyper Cipher does — and does not
 
-### What does the app do to **hinder** ransomware? (10.1+ / White-cell v4)
+| Situation | Outcome for a DNQ `.dnq` |
+|---|---|
+| Ransomware tries to **read / “decrypt”** content | **Cannot recover plaintext.** Already ciphertext (Argon2id + two standard AEAD layers). Without password / keyfile / `DNQR-…` it is noise. |
+| Ransomware **encrypts again** on top of `.dnq` | Usually **corrupts the package** (Tri-Cell / white-cell → quarantine). **Content does not leak.** You need an intact `.dnq` plus *your* keys. |
+| Ransomware **deletes or overwrites** `.dnq` | **The app cannot fully prevent this** under the same (or higher) rights. Limit of every user-mode tool. |
+| You still have an **offline copy** | You **can recover**. This is the critical layer. |
 
-1. **Lock `.dnq` files after encryption**  
-   - **Read-only** attribute  
-   - On Windows: **ACL deny delete/write** for the Users group (best-effort)  
-2. **White-blood-cell patrol**  
-   - Checks hash + keyed `.seal`  
-   - File **changed** or **missing** → alert + **quarantine**  
-3. **Optional file-lock PIN (recommended)**  
-   - 4–12 digits, stored with DPAPI on Windows  
-   - Temporary unlock for legitimate decrypt/delete only after entering the PIN in the app  
-4. **Tri-Cell**  
-   - Self-repairs light damage; heavy tampering → **no decrypt** except recovery + confirmation  
+**Honest summary:**
 
-> **For important data, also do this:**  
-> - Enable **Windows Security → Controlled folder access**  
-> - **3-2-1 backups** (PC + offline disk + versioned cloud)  
-> - **Never keep the keyfile next to** the `.dnq`  
-> - Store the **DNQR-…** recovery code offline, away from the main PC  
+- ✅ DNQ is **not** “immune to ransomware deleting files.”  
+- ✅ DNQ makes **encrypted data useless to the attacker** without your keys.  
+- ✅ **Tri-Cell + white-cell** detect tampering / missing seals and **quarantine**.  
+- ✅ **Real defense:** encrypt with DNQ first → keep `.dnq` + keys separate → enable **Windows Controlled Folder Access** → **3-2-1** backups.
 
-**One sentence:** The app does **not** replace backups + Controlled Folder Access; it makes your offline encrypted files **harder for ransomware to “eat”** (hard to read, harder to silent-delete, with patrol and quarantine).
+> No in-app PIN pretends to stop ransomware deletes. Defense = **standard crypto + backups + Controlled Folder Access**.
 
 ---
 
-## 🆕 10.1+ UPGRADE — SIMPLE SUMMARY
-
-| Before | After |
-|--------|--------|
-| White-cell only **reported** changes | **Locks** files + **alerts + quarantines** on change / missing |
-| Auto schedule: day / week / month / year | Also **every 6 / 12 hours** (or type `8 hours`, `10 days`…) |
-| Multiple recovery styles | **One unified DNQR-** recovery code |
-| README barely mentioned ransomware | **Anti-ransomware section first** + honest limits |
-
-Files to merge into the repo / build:
-
-- `core/bach_cau.py` → **White-cell v4** (lock + PIN + patrol)  
-- `dnq_auto.py` → schedules with **hours**  
-- (optional) `dnq_lock_hooks.py` → GUI PIN integration hints  
-
----
-
-> More than “put a password on a file”. DNA Hyper Cipher combines **industry-standard crypto** (Argon2id + two independent AEAD layers) with its **own immune system**: per-block tags, parity **self-repair**, decoy key slots, and a **white-cell** that patrols and can lock files.
+> More than a password on a file: industry crypto plus an immune system (per-block tags, self-repair, decoy slots, white-cell quarantine).
 
 ---
 
 ## ✨ CORE FEATURES
 
-- **Encrypt files or whole folders** → **one `.dnq`**, streaming, bounded RAM.  
-- **Password + keyfile + `DNQR-…` recovery** (shown once at encryption).  
-- **4 modes** (Balanced / Auto / Fast / Full) — same security layers; differ by frame size and (Full) Argon2id cost.  
-- **Tri-Cell v21**: detect · repair up to 2 blocks/group · quarantine.  
-- **White-cell v4**: patrol + **best-effort anti-delete/write lock** + optional PIN.  
-- **Scheduled auto + Gmail**: cycles in **hours / days / weeks / months / years**, resume after reboot, Windows Task Scheduler.  
-- Random output names, VI/EN UI, fast startup, backward compatible.
+- Encrypt files or folders into **one `.dnq`**, streamed.  
+- Password + keyfile + recovery `DNQR-…` (shown once).  
+- Four modes; detect / repair / quarantine; white-cell monitoring.  
+- **Scheduled auto-encryption + Gmail** — **cycle** + **time of day** (e.g. `23:00`).  
+- Random outer name, VI/EN UI, fast startup, backward compatible.
 
 ---
 
-## 🧱 ARCHITECTURE (short)
+## 🧱 MULTI-LAYER ARCHITECTURE
 
 ```
-Real crypto     = Argon2id + ChaCha20-Poly1305 + AES-256-GCM-SIV + HMAC
-Integrity       = Tri-Cell v21 + White-cell v4 (patrol + file lock)
-Identity layer  = DNA / HelixStream (keyed outer layers)
+Real security = Argon2id × (ChaCha20-Poly1305 ⊕ AES-256-GCM-SIV) × HMAC
+Integrity     = Tri-Cell × White-cell patrol
+Identity      = DNA / HelixStream (keyed outer layers)
+```
+
+```mermaid
+flowchart TD
+    A["📁 File / Folder"] --> B["📦 Pack + metadata"]
+    B --> C["🧬 DNA layer"]
+    C --> D["🔒 ChaCha20-Poly1305"]
+    D --> E["🔒 AES-256-GCM-SIV"]
+    E --> F["🌀 HelixStream"]
+    F --> G["🛡️ Tri-Cell v21"]
+    G --> H["💾 .dnq + .seal"]
+    H -.-> I["⚪ White-cell"]
+    I -.-> J["🚫 Quarantine"]
 ```
 
 ---
 
-## ⏰ AUTO SCHEDULE (updated)
+## 🎯 4 ENCRYPTION MODES
+
+| Mode | Frame | Argon2id | When |
+|---|---|---|---|
+| ⚖️ Balanced *(default)* | 16 KiB | 3 · 128 MiB | Everyday |
+| 🧠 Auto | 4 KiB if &lt; 8 MB else 64 KiB | 3 · 128 MiB | Let app choose |
+| ⚡ Fast | 64 KiB | 3 · 128 MiB | Large files |
+| 🏰 Full | 4 KiB | **4 · 256 MiB** | Highest KDF cost |
+
+Fast does **not** drop security layers.
+
+---
+
+## ⏰ SCHEDULED AUTO-ENCRYPTION + GMAIL KEY DELIVERY
+
+<div align="center">
+<img src="images/screenshot-auto.png" width="560" alt="Schedule window">
+</div>
+
+### How to schedule
 
 1. Folder to encrypt  
 2. Where to save `.dnq` copies  
-3. **Repeat every:** `6 hours` · `12 hours` · `1 day` · `3 days` · `week` · `month` · `year`  
-   (or type `8 hours`, `10 days`…)  
-4. First run time + where keys go (PC / Gmail / both)  
-5. **New schedule** — continues after Windows sign-in (~10 min check interval)
+3. **Repeat every** — `6 hours` / `12 hours` / `1 day` / `3 days` / `week` / `month` / `year` (or type `8 hours`, `10 days`…)  
+4. **Run at** — **time only `HH:MM`** (e.g. **`23:00`**).  
+   - Anchor = **today** at that time; if already past → **tomorrow**.  
+   - Example: cycle **week** + **23:00** ≈ weekly at 23:00 from the first valid run.  
+   - Full `YYYY-MM-DD HH:MM` still accepted.  
+5. Keys: Gmail / PC / both  
+6. Old copies: keep 1 / 2 / 3 / all  
 
-<img src="images/screenshot-auto.png" width="560" alt="Scheduled auto-encryption window">
+Quick buttons: **20:00 · 08:00 · 23:00** → **Create new schedule**.
 
----
+Key zip: password + keyfile + one `DNQR-…`. **Encrypted data is never emailed.**
 
-## 🛡️ IMMUNE SYSTEM (quick)
-
-| Situation | Behaviour |
-|-----------|-----------|
-| Wrong password | Normal error, **no** quarantine |
-| Light block damage | **Self-repair**, warning |
-| Header / heavy tamper | **Quarantine** |
-| Already quarantined | Recovery key + **confirm** only |
-| White-cell: change / missing | Alert + quarantine mark |
+Resume after shutdown; Windows Task Scheduler (~10 min); self-check with password and recovery; Gmail app password via **DPAPI**.
 
 ---
 
-## 📥 INSTALL & RUN
+## 🛡️ TRI-CELL & WHITE BLOOD CELL
 
-**Exe:** [Releases](../../releases) → `DNQ_HyperCipher.exe`  
-
-**From source:**
-```bash
-pip install -r requirements.txt
-python DNQ_App.py
-```
-
-**Build:** put `build.bat` next to `DNQ_App.py` and double-click.
-
-```text
-cryptography >= 42
-argon2-cffi  >= 23
-numpy        >= 1.24   # optional, faster
-```
+| Situation | Result |
+|---|---|
+| Wrong password | Error only |
+| Few bad blocks | Self-repair + warning |
+| Severe tamper | Quarantine |
+| Already quarantined | `DNQR` + confirm |
+| Hash/seal mismatch / missing | Alert / quarantine |
 
 ---
 
-## 🗂️ LAYOUT
+## 📥 INSTALL
+
+**Exe:** [Releases](../../releases)  
+**Source:** `pip install -r requirements.txt` then `python DNQ_App.py`  
+**Build:** `build.bat` next to `DNQ_App.py`
+
+---
+
+## 🗂️ LAYOUT & WHAT TO REPLACE
 
 ```
 DNAHyperCipher/
 ├── DNQ_App.py
-├── dnq_auto.py              # schedule (hour cycles supported)
-├── build.bat
-└── core/
-    ├── dna_hyper_cipher_qi.py
-    ├── dna_tri_cell.py
-    ├── helix_stream.py
-    ├── bach_cau.py          # White-cell v4 (lock + PIN + patrol)
-    └── ...
+├── dnq_auto.py      ← root (cycles + HH:MM schedule)
+├── README.md / README.en.md
+└── core/ …
 ```
+
+| Deliverable file | Put it here |
+|---|---|
+| `README.md` | Repo root |
+| `README.en.md` | Repo root |
+| `dnq_auto.py` | Project **root** (same folder as `DNQ_App.py`) |
+
+No PIN-based anti-delete claim — see ransomware section above.
 
 ---
 
 ## 🔐 HONEST SECURITY NOTES
 
-- Password-guessing strength = password + Argon2id + keyfile (not marketing names).  
-- DNA / HelixStream are **extra** layers; core safety remains standard AEAD.  
-- **Lose password + keyfile + DNQR = data gone forever.** No back door.  
-- File lock / PIN **hinders silent delete**; it does **not** replace Controlled Folder Access + backups.  
-- Limits: original name in metadata; temp files; Python RAM; white-cell only while app/task runs.
-
-See also: `SECURITY_NOTES.txt`.
+- Real strength: **Argon2id + ChaCha20-Poly1305 + AES-256-GCM-SIV + HMAC**.  
+- DNA / HelixStream are custom **outer** layers; they cannot weaken AEAD. “Quantum Immune” is a name, not a proven post-quantum claim.  
+- Tri-Cell does not raise password-guess cost.  
+- Lose password **and** keyfile **and** `DNQR` = permanent loss.  
+- Ransomware: crypto protects **content**; backups + Controlled Folder Access protect against **deletion**.
 
 ---
 
 ## 🔧 CONTACT
 
 - **Author:** Thái Thông  
-- **Email:** [ThaiThongSJ@gmail.com](mailto:ThaiThongSJ@gmail.com)
-
-### 💰 Support
-
-**Vietcombank** `9898661918` — **NGUYỄN NGỌC THÁI THÔNG**
+- **Email:** [ThaiThongSJ@gmail.com](mailto:ThaiThongSJ@gmail.com)  
+- **Vietcombank** `9898661918` — **NGUYỄN NGỌC THÁI THÔNG**
 
 ---
 
 <div align="center">
 
 **Thank you for using DNA Hyper Cipher!** 🧬  
-Your data · on your machine · under your control.
+Your data, on your machine, under your control.
 
 </div>

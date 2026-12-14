@@ -7,13 +7,16 @@
 **🌐 [English version](README.en.md)**
 
 **Mã hóa file & thư mục ngay trên máy bạn — không cần Internet, không có máy chủ, không có tài khoản.**
+Kiến trúc nhiều lớp lấy cảm hứng từ ADN · lõi mật mã chuẩn · tự phát hiện, tự sửa & tự cách ly khi file bị can thiệp.
 
-![Version](https://img.shields.io/badge/Version-10.1%2B-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-10.1-blue?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![KDF](https://img.shields.io/badge/KDF-Argon2id-green?style=for-the-badge)
+![AEAD](https://img.shields.io/badge/AEAD-ChaCha20--Poly1305%20%2B%20AES--256--GCM--SIV-purple?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/100%25-Offline-orange?style=for-the-badge)
 
-**[⬇️ Tải bản .exe](../../releases)** · **[🛡️ Chống ransomware](#-chống-ransomware--nói-thẳng-cho-dễ-hiểu)** · **[✨ Tính năng](#-tính-năng-cốt-lõi)** · **[🔐 Bảo mật trung thực](#-ghi-chú-bảo-mật-trung-thực)**
+**[⬇️ Tải bản .exe](../../releases)** · **[🛡️ Ransomware?](#-ransomware--virus-mã-hóa-tống-tiền--đọc-trước)** · **[✨ Tính năng](#-tính-năng-cốt-lõi)** · **[⏱️ Tự động mã hóa](#-tự-động-mã-hóa-theo-lịch--gửi-khóa-qua-gmail)** · **[🔐 Bảo mật thật](#-ghi-chú-bảo-mật-trung-thực)**
 
 <br>
 
@@ -23,66 +26,41 @@
 
 ---
 
-## 🛡️ CHỐNG RANSOMWARE — NÓI THẲNG CHO DỄ HIỂU
+## 🛡️ RANSOMWARE / VIRUS MÃ HÓA TỐNG TIỀN — ĐỌC TRƯỚC
 
-### Virus tống tiền thường làm gì?
+> Câu hỏi hay gặp: *“Máy dính ransomware thì file offline đã mã hóa bằng DNQ có bị đọc / xóa / nhiễm không?”*
 
-Hầu hết ransomware **không** “bẻ khóa” phần mềm mã hóa của bạn. Chúng làm 3 bước đơn giản:
+### Ransomware thường làm gì?
 
-1. **Copy** (sao chép) file của bạn  
-2. **Mã hóa bản copy** bằng khóa *của chúng*  
-3. **Xóa hoặc ghi đè file gốc** → bạn chỉ còn bản bị chúng khóa, rồi đòi tiền  
+Hầu hết **không** bẻ khóa phần mềm mã hóa của bạn. Chúng thường:
 
-### File `.dnq` của DNA Hyper Cipher khác ở chỗ nào?
+1. **Copy** file gốc  
+2. **Mã hóa bản của chúng** bằng khóa *của chúng*  
+3. **Xóa hoặc ghi đè** bản gốc → bạn không mở được nếu không trả tiền  
 
-| Câu hỏi | Trả lời ngắn |
-|--------|----------------|
-| Ransomware **đọc trộm** nội dung trong `.dnq` được không? | **Không** (nếu không có mật khẩu + keyfile / recovery). File đã là bản mã chuẩn (Argon2id + 2 lớp AEAD). |
-| Ransomware **mã hóa chồng** thêm lên `.dnq` thì sao? | Thường chỉ **phá hỏng gói** — vẫn **không** mở được nội dung gốc. Nguy hiểm thật là **xóa / ghi đè** file `.dnq`. |
-| App **chặn 100%** xóa/copy trên máy không? | **Không dám nói 100%.** Không có driver kernel thì process **cùng tài khoản Windows** vẫn có thể mạnh hơn ACL. Đây là **cản trở mạnh + cảnh báo sớm**, không phải “miễn nhiễm tuyệt đối”. |
+Chúng chạy **cùng quyền Windows của bạn** (hoặc cao hơn nếu bạn cấp quyền admin). Mọi app user-mode (kể cả DNQ) **không chặn tuyệt đối** việc xóa/ghi đè file trên ổ của chính bạn nếu malware có cùng quyền.
 
-### App làm gì để **cản** ransomware? (bản 10.1+ / Bạch cầu v4)
+### DNA Hyper Cipher giúp gì — và không làm được gì?
 
-1. **Khóa file `.dnq` sau khi mã hóa**  
-   - Đặt **chỉ đọc (readonly)**  
-   - Trên Windows: **ACL từ chối xóa / ghi** cho nhóm Users (best-effort)  
-2. **Tuần tra Bạch cầu**  
-   - So hash + dấu `.seal`  
-   - File **bị sửa** hoặc **biến mất** → báo động + **cách ly (quarantine)**  
-3. **PIN khóa file (tùy chọn, khuyến nghị)**  
-   - 4–12 chữ số, lưu bằng DPAPI (Windows)  
-   - Muốn **mở khóa tạm** để giải mã / xóa hợp lệ → nhập PIN trong app  
-4. **Tri-Cell**  
-   - Tự sửa hỏng nhẹ; nghi can thiệp nặng → **không giải mã** trừ recovery + xác nhận  
+| Tình huống | Với file `.dnq` của DNQ |
+|---|---|
+| Ransomware **cố đọc / “giải mã”** nội dung | **Không đọc được nội dung gốc.** Đã là ciphertext (Argon2id + hai lớp AEAD chuẩn). Không có mật khẩu / keyfile / `DNQR-…` thì chỉ là nhiễu. |
+| Ransomware **mã hóa chồng** lên `.dnq` | Thường **phá hỏng gói** (Tri-Cell / Bạch cầu thấy hash–seal lệch → cách ly). **Nội dung gốc không lộ.** Cần bản `.dnq` còn nguyên + khóa của bạn để khôi phục. |
+| Ransomware **xóa hoặc ghi đè** `.dnq` | **App không chặn 100%** nếu malware cùng (hoặc cao hơn) quyền với bạn. Giới hạn của mọi công cụ user-mode. |
+| Bạn còn **bản sao offline** (USB, ổ khác, cloud có lịch sử) | **Khôi phục được** dù máy bị tống tiền. Đây là lớp quan trọng nhất. |
 
-> **Để yên tâm hơn nữa (bắt buộc với dữ liệu quan trọng):**  
-> - Bật **Windows Security → Controlled folder access** (chống ransomware của Microsoft)  
-> - **Sao lưu 3-2-1** (máy + USB/ổ rời + bản offline / cloud có lịch sử phiên bản)  
-> - **Không để keyfile cạnh** file `.dnq`  
-> - Cất mã **DNQR-…** offline, tách khỏi máy chính  
+**Tóm tắt trung thực (để yên tâm đúng mức):**
 
-**Tóm một câu:** App **không thay** backup + Controlled Folder Access; app **làm ransomware khó “ăn” file offline của bạn hơn** (khó đọc, khó xóa lén im lặng, có tuần tra và cách ly).
+- ✅ DNQ **không** tuyên bố “miễn nhiễm ransomware xóa file”.  
+- ✅ DNQ làm dữ liệu **đã mã hóa trở nên vô dụng với kẻ tống tiền** — không có khóa của bạn thì không đọc được nội dung.  
+- ✅ **Tri-Cell + Bạch cầu** phát hiện `.dnq` bị sửa / mất dấu niêm phong và **cách ly**, không giải mã âm thầm dữ liệu đáng ngờ.  
+- ✅ **Cách đúng:** mã hóa bằng DNQ **trước** → cất `.dnq` + khóa **tách chỗ** → bật **Windows Controlled Folder Access** → sao lưu **3-2-1**.
+
+> Không dùng “mã PIN trong app” để giả vờ chặn xóa: ransomware xóa được mọi thứ Explorer xóa được. Phòng thủ thật = **mã hóa chuẩn + backup + Controlled Folder Access**.
 
 ---
 
-## 🆕 NÂNG CẤP 10.1+ — NÓI ĐƠN GIẢN
-
-| Trước | Sau (nâng cấp) |
-|-------|----------------|
-| Bạch cầu chỉ **báo** khi file đổi | **Khóa** file + **báo + cách ly** khi đổi / mất |
-| Lịch auto: ngày / tuần / tháng / năm | Thêm **mỗi 6 giờ / 12 giờ** (hoặc gõ `8 giờ`, `10 ngày`…) |
-| Recovery / auto / tay nhiều kiểu mã | **Một mã recovery DNQR-** thống nhất |
-| README ít nói ransomware | **Mục chống ransomware đặt đầu** + nói rõ giới hạn |
-
-File cần ghép vào repo / bản build:
-
-- `core/bach_cau.py` → **Bạch cầu v4** (khóa + PIN + tuần tra)  
-- `dnq_auto.py` → lịch có **giờ**  
-- (tuỳ chọn) `dnq_lock_hooks.py` → gợi ý gắn PIN vào GUI  
-
----
-
-> Không chỉ “đặt mật khẩu cho file”. DNA Hyper Cipher kết hợp **mã hóa chuẩn công nghiệp** (Argon2id + hai lớp AEAD độc lập) với **hệ miễn dịch riêng**: mỗi khối có thẻ xác thực, parity để **tự sửa**, khe khóa mồi, và **bạch cầu** tuần tra / khóa file.
+> Không chỉ “đặt mật khẩu cho file”. DNA Hyper Cipher kết hợp **mã hóa chuẩn công nghiệp** (Argon2id + hai lớp AEAD độc lập) với **hệ miễn dịch**: thẻ từng khối, tự sửa hỏng nhẹ, khe khóa mồi, Bạch cầu tuần tra và cách ly khi bị đụng.
 
 ---
 
@@ -90,50 +68,99 @@ File cần ghép vào repo / bản build:
 
 - **Mã hóa file hoặc cả thư mục** → **một file `.dnq`**, streaming, RAM giới hạn.  
 - **Mật khẩu + Keyfile + Khóa phục hồi `DNQR-…`** (hiện một lần khi mã hóa).  
-- **4 chế độ** (Cân bằng / Tự động / Nhanh / Đầy đủ) — cùng đủ lớp bảo mật; khác frame và (Full) chi phí Argon2id.  
-- **Tri-Cell v21**: phát hiện · tự sửa đến 2 khối/nhóm · cách ly.  
-- **Bạch cầu v4**: tuần tra + **khóa chống xóa/ghi (best-effort)** + PIN tùy chọn.  
-- **Lịch auto + Gmail**: chu kỳ **giờ / ngày / tuần / tháng / năm**, resume khi tắt máy, Task Scheduler Windows.  
-- **Giấu tên** `DNQ_<random>.dnq`, UI Việt/Anh, khởi động nhanh, tương thích file cũ.
+- **4 chế độ** (cân bằng / tự động / nhanh / KDF mạnh hơn).  
+- **Tự phát hiện + tự sửa + cách ly**; **Bạch cầu** theo dõi hash + `.seal`.  
+- **Tự động mã hóa theo lịch + Gmail** — chọn **chu kỳ** và **giờ trong ngày** (vd `23:00`).  
+- Giấu tên gốc, song ngữ Việt/English, khởi động nhanh, mở được file đời cũ.
 
 ---
 
-## 🧱 KIẾN TRÚC (tóm tắt)
+## 🧱 KIẾN TRÚC NHIỀU LỚP
 
 ```
-Bảo mật thật   = Argon2id + ChaCha20-Poly1305 + AES-256-GCM-SIV + HMAC
-Toàn vẹn       = Tri-Cell v21 + Bạch cầu v4 (tuần tra + khóa file)
-Bản sắc        = ADN / HelixStream (lớp có khóa, chồng ngoài)
+Bảo mật thật = Argon2id × (ChaCha20-Poly1305 ⊕ AES-256-GCM-SIV) × HMAC
+Toàn vẹn     = Tri-Cell (phát hiện + tự sửa + cách ly) × Bạch cầu
+Bản sắc      = ADN / Codon / Intron / HelixStream (có khóa, chồng ngoài)
 ```
 
-Chi tiết từng lớp, bảng chế độ mã hóa, Gmail app password: xem các mục bên dưới trong bản đầy đủ hoặc file `SECURITY_NOTES.txt`.
+```mermaid
+flowchart TD
+    A["📁 File / Thư mục"] --> B["📦 Gói + metadata (DNQA)"]
+    B --> C["🧬 Lớp ADN"]
+    C --> D["🔒 ChaCha20-Poly1305"]
+    D --> E["🔒 AES-256-GCM-SIV"]
+    E --> F["🌀 HelixStream"]
+    F --> G["🛡️ Tri-Cell v21 Dual-Parity"]
+    G --> H["💾 .dnq + .seal"]
+    H -.-> I["⚪ Bạch cầu"]
+    I -.->|"hash/seal lệch"| J["🚫 Quarantine"]
+```
+
+Lớp 1–5 = két sắt chuẩn quốc tế. 6–7 = lớp bản sắc (không làm yếu AEAD). 8–11 = báo động / tự vá / cách ly.
 
 ---
 
-## ⏰ LỊCH TỰ ĐỘNG (cập nhật)
+## 🎯 4 CHẾ ĐỘ MÃ HÓA
 
-Trong cửa sổ **Tự động**:
+Cả 4 đều đi **đủ** mọi lớp. Khác nhau chủ yếu **frame** và (Đầy đủ) **Argon2id**.
 
-1. Chọn thư mục cần mã hóa  
-2. Chọn nơi lưu bản `.dnq`  
-3. **Lặp lại mỗi:** `6 giờ` · `12 giờ` · `1 ngày` · `3 ngày` · `tuần` · `tháng` · `năm`  
-   (hoặc gõ: `8 giờ`, `10 ngày`…)  
-4. Lần đầu chạy + nơi giữ khóa (máy / Gmail / cả hai)  
-5. **Tạo lịch mới** — Windows tự chạy tiếp sau đăng nhập (~10 phút/lần kiểm tra)
+| Chế độ | Frame | Argon2id | Dùng khi |
+|---|---|---|---|
+| ⚖️ **Quantum Immune – Cân bằng** *(mặc định)* | 16 KiB | 3 · 128 MiB | Hằng ngày |
+| 🧠 **Tự động** | 4 KiB nếu &lt; 8 MB, không thì 64 KiB | 3 · 128 MiB | Để app chọn |
+| ⚡ **Nhanh** | 64 KiB | 3 · 128 MiB | File lớn |
+| 🏰 **Đầy đủ** | 4 KiB | **4 · 256 MiB** | Rất nhạy cảm |
 
+“Nhanh” **không** cắt lớp bảo mật — chỉ frame lớn hơn.
+
+---
+
+## ⏰ TỰ ĐỘNG MÃ HÓA THEO LỊCH + GMAIL
+
+<div align="center">
 <img src="images/screenshot-auto.png" width="560" alt="Cửa sổ tự động mã hóa theo lịch">
+</div>
+
+### Cách đặt (đơn giản)
+
+1. **Thư mục cần mã hóa**  
+2. **Nơi lưu bản `.dnq`**  
+3. **Lặp lại mỗi** — chọn hoặc gõ:  
+   `6 giờ` · `12 giờ` · `1 ngày` · `3 ngày` · `tuần` · `tháng` · `năm`  
+   (hoặc `8 giờ`, `10 ngày`…)  
+4. **Giờ chạy** — chỉ **HH:MM** (vd **`23:00`**).  
+   - Mốc = **hôm nay** đúng giờ đó; nếu giờ đã qua → **ngày mai**.  
+   - Ví dụ: chu kỳ **tuần** + **23:00** ≈ mỗi tuần vào 23:00, bắt đầu từ lần hợp lệ đầu tiên.  
+   - Vẫn nhận `YYYY-MM-DD HH:MM` nếu cần hẹn một ngày cụ thể.  
+5. **Khóa để đâu** — Gmail / máy / cả hai  
+6. **Bản mã cũ** — giữ 1 / 2 / 3 / tất cả  
+
+Nút nhanh: **20:00 · 08:00 · 23:00** → **Tạo lịch mới**.
+
+### Gói khóa
+
+Zip: **mật khẩu + keyfile + 1 mã `DNQR-…`** + hướng dẫn. **Dữ liệu mã hóa không gửi email.**
+
+### Điểm mạnh auto
+
+- Tắt máy giữa chừng → làm tiếp phần ~50 MB  
+- Task Scheduler Windows (~10 phút/lần), không cần mở app  
+- Tự thử mở bằng mật khẩu+keyfile **và** recovery trước khi coi là xong  
+- App password Gmail lưu **DPAPI**  
+
+> Dùng **mật khẩu ứng dụng Gmail 16 ký tự**, không dùng mật khẩu Gmail thường.
 
 ---
 
-## 🛡️ HỆ MIỄN DỊCH (nhanh)
+## 🛡️ TRI-CELL & BẠCH CẦU
 
-| Tình huống | Ứng xử |
-|------------|--------|
-| Sai mật khẩu | Lỗi thường, **không** cách ly |
-| Hỏng nhẹ vài khối | **Tự sửa**, cảnh báo |
-| Sửa header / can thiệp nặng | **Quarantine** |
-| File đang cách ly | Chỉ recovery + **xác nhận** |
-| Bạch cầu thấy đổi / mất file | Báo + đánh quarantine |
+| Tình huống | Kết quả |
+|---|---|
+| Sai mật khẩu / keyfile | Lỗi thường, **không** cách ly |
+| Vài khối hỏng | Tự sửa (≤ 2 khối/nhóm) + cảnh báo |
+| Header / thẻ hỏng nặng | **Quarantine** |
+| Đang quarantine | Chỉ `DNQR` + **xác nhận** |
+| Hash/seal lệch hoặc file mất | Cảnh báo / quarantine |
 
 ---
 
@@ -141,57 +168,64 @@ Trong cửa sổ **Tự động**:
 
 **Exe:** [Releases](../../releases) → `DNQ_HyperCipher.exe`  
 
-**Mã nguồn:**
+**Nguồn:**
 ```bash
 pip install -r requirements.txt
 python DNQ_App.py
 ```
 
-**Build:** đặt `build.bat` cạnh `DNQ_App.py` → bấm đúp (có precheck + selftest).
+**Build:** `build.bat` cạnh `DNQ_App.py`.
 
 ```text
 cryptography >= 42
 argon2-cffi  >= 23
-numpy        >= 1.24   # tùy chọn, nhanh hơn
+numpy        >= 1.24   # tùy chọn
 ```
 
 ---
 
-## 🗂️ CẤU TRÚC
+## 🗂️ CẤU TRÚC & FILE CẦN THAY
 
 ```
 DNAHyperCipher/
 ├── DNQ_App.py
-├── dnq_auto.py              # lịch (có chu kỳ theo giờ)
+├── dnq_auto.py           ← lịch: chu kỳ giờ/ngày/tuần + giờ HH:MM  (thư mục GỐC)
 ├── build.bat
+├── README.md / README.en.md
 └── core/
     ├── dna_hyper_cipher_qi.py
     ├── dna_tri_cell.py
     ├── helix_stream.py
-    ├── bach_cau.py          # Bạch cầu v4 (khóa + PIN + tuần tra)
-    └── ...
+    ├── bach_cau.py
+    └── …
 ```
+
+| File (trong bản phát hành / artifacts) | Đặt vào đâu trên GitHub / máy build |
+|---|---|
+| `README.md` | Gốc repo (thay file cũ) |
+| `README.en.md` | Gốc repo (thay file cũ) |
+| `dnq_auto.py` | **Gốc** dự án, cùng cấp `DNQ_App.py` (không bỏ vào `core/`) |
+
+Không cần PIN / khóa ACL đặc biệt cho tuyên bố chống ransomware — xem mục đầu trang.
 
 ---
 
 ## 🔐 GHI CHÚ BẢO MẬT TRUNG THỰC
 
-- Độ mạnh **đoán mật khẩu** = mật khẩu + Argon2id + keyfile (không phải tên “Quantum”).  
-- ADN / HelixStream = lớp **bổ sung**; an toàn cốt lõi vẫn ở AEAD chuẩn.  
-- **Mất mật khẩu + keyfile + DNQR = mất dữ liệu.** Không cửa hậu.  
-- Khóa file / PIN = **cản ransomware xóa lén**, **không** thay Controlled Folder Access + backup.  
-- Hạn chế: metadata tên gốc; file tạm; RAM Python; Bạch cầu chỉ khi app/task chạy.
+- Độ mạnh thật: **Argon2id + ChaCha20-Poly1305 + AES-256-GCM-SIV + HMAC**.  
+- ADN / HelixStream = lớp **tự thiết kế** chồng ngoài; **không** làm yếu AEAD. Tên “Quantum Immune” là tên kiến trúc, **không** phải chứng minh kháng lượng tử.  
+- Tri-Cell **không** làm mật khẩu khó đoán hơn.  
+- Mất mật khẩu **và** keyfile **và** `DNQR` = mất dữ liệu. Recovery offline; **đừng** để keyfile cạnh `.dnq`.  
+- Ransomware: **mã hóa bảo vệ nội dung**; **backup + Controlled Folder Access** bảo vệ khỏi xóa.
 
-Xem thêm: `SECURITY_NOTES.txt`.
+**Hạn chế:** tên gốc trong metadata; file tạm; Python không xóa chắc mật khẩu trong RAM; Bạch cầu khi app/task chạy.
 
 ---
 
-## 🔧 LIÊN HỆ
+## 🔧 LIÊN HỆ & HỖ TRỢ
 
 - **Tác giả:** Thái Thông  
 - **Email:** [ThaiThongSJ@gmail.com](mailto:ThaiThongSJ@gmail.com)
-
-### 💰 Ủng hộ
 
 **Vietcombank** `9898661918` — **NGUYỄN NGỌC THÁI THÔNG**
 
@@ -199,7 +233,7 @@ Xem thêm: `SECURITY_NOTES.txt`.
 
 <div align="center">
 
-**Cảm ơn bạn đã dùng DNA Hyper Cipher!** 🧬  
-Dữ liệu của bạn · trên máy bạn · do bạn kiểm soát.
+**Cảm ơn bạn đã sử dụng DNA Hyper Cipher!** 🧬  
+Dữ liệu của bạn, trên máy của bạn, dưới sự kiểm soát của bạn.
 
 </div>
