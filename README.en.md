@@ -16,7 +16,7 @@ DNA-inspired multi-layer design · standard cryptographic core · detects, repai
 ![AEAD](https://img.shields.io/badge/AEAD-ChaCha20--Poly1305%20%2B%20AES--256--GCM--SIV-purple?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/100%25-Offline-orange?style=for-the-badge)
 
-**[⬇️ Download the .exe](../../releases)** · **[🛡️ Ransomware?](#-ransomware--read-this-first)** · **[✨ Features](#-core-features)** · **[⏰ Auto schedule](#-scheduled-auto-encryption--gmail-key-delivery)** · **[🔐 Honest security](#-honest-security-notes)**
+**[⬇️ Download the .exe](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t)** · **[🛡️ Ransomware?](#-ransomware--read-this-first)** · **[✨ Features](#-core-features)** · **[⏰ Auto schedule](#-scheduled-auto-encryption--gmail-key-delivery)** · **[🔐 Honest security](#-honest-security-notes)**
 
 <br>
 
