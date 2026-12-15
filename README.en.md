@@ -6,17 +6,17 @@
 
 **🌐 [Phiên bản tiếng Việt](README.md)**
 
-**Encrypt files and folders on your own machine — no Internet, no server, no account.**
-DNA-inspired multi-layer design · standard cryptographic core · detects, repairs and quarantines tampered files.
+**Encrypt files and folders on your own machine — no Internet, no server, no account.**  
+DNA-inspired multi-layer design · standard cryptographic core · detect, repair & quarantine · **Turbo streaming engine** for large folders.
 
-![Version](https://img.shields.io/badge/Version-10.1-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-11.0-blue?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![KDF](https://img.shields.io/badge/KDF-Argon2id-green?style=for-the-badge)
-![AEAD](https://img.shields.io/badge/AEAD-ChaCha20--Poly1305%20%2B%20AES--256--GCM--SIV-purple?style=for-the-badge)
+![AEAD](https://img.shields.io/badge/AEAD-ChaCha20--Poly1305%20%2B%20AES--256--GCM-purple?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/100%25-Offline-orange?style=for-the-badge)
 
-**[⬇️ Download the .exe](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t)** · **[🛡️ Ransomware?](#-ransomware--read-this-first)** · **[✨ Features](#-core-features)** · **[⏰ Auto schedule](#-scheduled-auto-encryption--gmail-key-delivery)** · **[🔐 Honest security](#-honest-security-notes)**
+**[⬇️ Download the .exe](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t)** · **[✨ Features](#-core-features)** · **[⚡ Turbo](#-turbo-engine-v22)** · **[⏰ Schedule](#-scheduled-auto-encryption--gmail)** · **[🛡️ Ransomware](#-about-ransomware)** · **[🔐 Security](#-security-notes)**
 
 <br>
 
@@ -26,113 +26,100 @@ DNA-inspired multi-layer design · standard cryptographic core · detects, repai
 
 ---
 
-## 🛡️ RANSOMWARE — READ THIS FIRST
-
-> Common question: *“If ransomware hits my PC, can it read, delete, or re-encrypt my offline DNQ files?”*
-
-### What ransomware usually does
-
-Most strains do **not** break your encryption app. Typical steps:
-
-1. **Copy** your files  
-2. **Encrypt their copy** with *their* key  
-3. **Delete or overwrite** the originals so you cannot open them without paying  
-
-They run with **your Windows privileges** (or higher if elevated). No ordinary user-mode app can **absolutely** block delete/overwrite on your own disk without OS features (Controlled Folder Access) or a kernel driver.
-
-### What DNA Hyper Cipher does — and does not
-
-| Situation | Outcome for a DNQ `.dnq` |
-|---|---|
-| Ransomware tries to **read / “decrypt”** content | **Cannot recover plaintext.** Already ciphertext (Argon2id + two standard AEAD layers). Without password / keyfile / `DNQR-…` it is noise. |
-| Ransomware **encrypts again** on top of `.dnq` | Usually **corrupts the package** (Tri-Cell / white-cell → quarantine). **Content does not leak.** You need an intact `.dnq` plus *your* keys. |
-| Ransomware **deletes or overwrites** `.dnq` | **The app cannot fully prevent this** under the same (or higher) rights. Limit of every user-mode tool. |
-| You still have an **offline copy** | You **can recover**. This is the critical layer. |
-
-**Honest summary:**
-
-- ✅ DNQ is **not** “immune to ransomware deleting files.”  
-- ✅ DNQ makes **encrypted data useless to the attacker** without your keys.  
-- ✅ **Tri-Cell + white-cell** detect tampering / missing seals and **quarantine**.  
-- ✅ **Real defense:** encrypt with DNQ first → keep `.dnq` + keys separate → enable **Windows Controlled Folder Access** → **3-2-1** backups.
-
-> No in-app PIN pretends to stop ransomware deletes. Defense = **standard crypto + backups + Controlled Folder Access**.
-
----
-
-> More than a password on a file: industry crypto plus an immune system (per-block tags, self-repair, decoy slots, white-cell quarantine).
-
----
-
 ## ✨ CORE FEATURES
 
-- Encrypt files or folders into **one `.dnq`**, streamed.  
-- Password + keyfile + recovery `DNQR-…` (shown once).  
-- Four modes; detect / repair / quarantine; white-cell monitoring.  
-- **Scheduled auto-encryption + Gmail** — **cycle** + **time of day** (e.g. `23:00`).  
-- Random outer name, VI/EN UI, fast startup, backward compatible.
+- **Encrypt a file or an entire folder** into one `.dnq`, streamed with bounded RAM.
+- **Password + keyfile + recovery key `DNQR-…`** (shown once at encrypt time).
+- **Turbo engine (DNQT v22)** — many times faster than the previous generation, near 1× size on already-compressed data.
+- **Detect, self-repair light damage, quarantine** on serious tampering; **white-cell** watches hash and `.seal`.
+- **Scheduled auto-encryption + Gmail** — pick a cycle and a time of day (e.g. `23:00`).
+- Optional random outer filename, Vietnamese / English UI, fast startup, opens legacy packages (v14–v21).
 
 ---
 
-## 🧱 MULTI-LAYER ARCHITECTURE
+## ⚡ TURBO ENGINE (v22)
+
+The previous engine (v21) was too slow for very large folders because of pure-Python format layers and heavy parity. **Turbo keeps the real security stack** (Argon2id + ChaCha20-Poly1305 + AES-256-GCM) and rewrites the pipeline as a stream.
+
+| | Previous (v21) | Turbo (v22) |
+|---|---|---|
+| Encrypt | ~1.5 MB/s | ~320 MB/s * |
+| Decrypt | ~1.6 MB/s | ~480 MB/s * |
+| Hard-to-compress data | ×3.76 size | ~×1.03 |
+
+\* Measured on a single-CPU test machine with data in cache; real disks are slower. Multi-core: compression and encryption run in parallel.
+
+**What Turbo adds**
+
+- **End-to-end streaming:** folder tar → block compression → 1 MiB chunks → dual AEAD → write. No full-size temp files; no old 20 GiB / 100k-file limits.
+- **Decrypt and extract folders as a stream** — the real output folder is renamed only after the final authentication check passes.
+- **Selectable compression:** `fast` / `balanced` / `max` (app settings). Example 62 MB source tree: tar.gz 15.2 MB · Turbo balanced 15.9 MB · Turbo max 12.0 MB.
+- **Parity repair:** default 1 chunk per 32 (+~3% size). Full mode uses denser parity. Header and trailer are mirrored at the end of the file.
+- **Legacy v21 files still open normally.**
+
+For ~1 TB trees, wall-clock speed is usually disk-bound (HDD ~100–150 MB/s, SSD much faster). The scheduler splits work into ~32 GiB parts so a shutdown only redoes the unfinished part.
+
+---
+
+## 🧱 ARCHITECTURE
 
 ```
-Real security = Argon2id × (ChaCha20-Poly1305 ⊕ AES-256-GCM-SIV) × HMAC
-Integrity     = Tri-Cell × White-cell patrol
-Identity      = DNA / HelixStream (keyed outer layers)
+Cryptographic strength = Argon2id × (ChaCha20-Poly1305 ⊕ AES-256-GCM) × HMAC
+Integrity              = Tri-Cell (detect + repair + quarantine) × white-cell
+Identity layer         = DNA / HelixStream (optional outer keyed layers)
 ```
 
 ```mermaid
 flowchart TD
     A["📁 File / Folder"] --> B["📦 Pack + metadata"]
-    B --> C["🧬 DNA layer"]
+    B --> C["🗜️ Block compression"]
     C --> D["🔒 ChaCha20-Poly1305"]
-    D --> E["🔒 AES-256-GCM-SIV"]
-    E --> F["🌀 HelixStream"]
-    F --> G["🛡️ Tri-Cell v21"]
-    G --> H["💾 .dnq + .seal"]
-    H -.-> I["⚪ White-cell"]
-    I -.-> J["🚫 Quarantine"]
+    D --> E["🔒 AES-256-GCM"]
+    E --> F["🛡️ Tri-Cell + parity"]
+    F --> G["💾 .dnq + .seal"]
+    G -.-> I["⚪ White-cell"]
+    I -.->|"hash/seal mismatch"| J["🚫 Quarantine"]
 ```
 
 ---
 
-## 🎯 4 ENCRYPTION MODES
+## 🎯 ENCRYPTION PROFILES
 
-| Mode | Frame | Argon2id | When |
-|---|---|---|---|
-| ⚖️ Balanced *(default)* | 16 KiB | 3 · 128 MiB | Everyday |
-| 🧠 Auto | 4 KiB if &lt; 8 MB else 64 KiB | 3 · 128 MiB | Let app choose |
-| ⚡ Fast | 64 KiB | 3 · 128 MiB | Large files |
-| 🏰 Full | 4 KiB | **4 · 256 MiB** | Highest KDF cost |
+All four profiles use the full standard crypto stack. They differ mainly in frame / parity and (Full) Argon2id cost.
 
-Fast does **not** drop security layers.
+| Profile | Notes | Use when |
+|---|---|---|
+| ⚖️ **Balanced** *(default)* | Turbo balanced, standard parity | Everyday |
+| 🧠 **Auto** | App picks parameters from size | Let the app decide |
+| ⚡ **Fast** | Throughput-oriented | Large files / folders |
+| 🏰 **Full** | Stronger Argon2id + denser parity | Highly sensitive data |
 
 ---
 
-## ⏰ SCHEDULED AUTO-ENCRYPTION + GMAIL KEY DELIVERY
+## ⏰ SCHEDULED AUTO-ENCRYPTION + GMAIL
 
 <div align="center">
 <img src="images/screenshot-auto.png" width="560" alt="Schedule window">
 </div>
 
-### How to schedule
+1. Choose the **folder to encrypt** and **where to store** `.dnq` copies.
+2. **Repeat every** — `6 hours` · `12 hours` · `1 day` · `3 days` · `week` · `month` · `year` (or type `8 hours`, `10 days`…).
+3. **Run at** — time only `HH:MM` (e.g. `23:00`). Anchor = today at that time; if already past → tomorrow. Week + `23:00` ≈ weekly at 23:00.
+4. **Where keys go** — Gmail / this PC / both. **Old copies** — keep 1 / 2 / 3 / all.
 
-1. Folder to encrypt  
-2. Where to save `.dnq` copies  
-3. **Repeat every** — `6 hours` / `12 hours` / `1 day` / `3 days` / `week` / `month` / `year` (or type `8 hours`, `10 days`…)  
-4. **Run at** — **time only `HH:MM`** (e.g. **`23:00`**).  
-   - Anchor = **today** at that time; if already past → **tomorrow**.  
-   - Example: cycle **week** + **23:00** ≈ weekly at 23:00 from the first valid run.  
-   - Full `YYYY-MM-DD HH:MM` still accepted.  
-5. Keys: Gmail / PC / both  
-6. Old copies: keep 1 / 2 / 3 / all  
+Quick buttons: **20:00 · 08:00 · 23:00**.
 
-Quick buttons: **20:00 · 08:00 · 23:00** → **Create new schedule**.
+**Key package** (zip): password + keyfile + one `DNQR-…` + how-to. **Encrypted data is never emailed.**
 
-Key zip: password + keyfile + one `DNQR-…`. **Encrypted data is never emailed.**
+**Scheduler improvements (11.0)**
 
-Resume after shutdown; Windows Task Scheduler (~10 min); self-check with password and recovery; Gmail app password via **DPAPI**.
+- Windows task fires at the **exact** scheduled time (plus a 5-minute safety grid); an open app also checks about every 20 seconds.
+- Table shows **folder names**; hover for full path, save location, status. **Time left** column + color by urgency (red ≤ 1 h, amber ≤ 24 h, cyan ≤ 7 days).
+- Multi-part packages **append incrementally**; resume after power loss.
+- Self-check with password+keyfile **and** recovery before treating a run as done.
+- Gmail app password stored with **DPAPI** on Windows.
+
+> Use a **16-character Gmail app password**, not your normal Gmail login password.
 
 ---
 
@@ -140,57 +127,88 @@ Resume after shutdown; Windows Task Scheduler (~10 min); self-check with passwor
 
 | Situation | Result |
 |---|---|
-| Wrong password | Error only |
-| Few bad blocks | Self-repair + warning |
-| Severe tamper | Quarantine |
-| Already quarantined | `DNQR` + confirm |
-| Hash/seal mismatch / missing | Alert / quarantine |
+| Wrong password / keyfile | Error only — **no** quarantine |
+| Light damage (within parity) | Self-repair + warning |
+| Serious tamper / truncated data | **Quarantine** |
+| Already quarantined | `DNQR` only + **confirmation** |
+| Hash or `.seal` mismatch / missing file | Alert or quarantine |
+
+---
+
+## 🛡️ ABOUT RANSOMWARE
+
+Ransomware usually does **not** break your encryption software. It copies or overwrites files, then demands money for *its* keys.
+
+With a DNA Hyper Cipher `.dnq` file:
+
+- **Without password / keyfile / recovery key** → original content **cannot be read** (standard ciphertext).
+- Light local corruption → Tri-Cell / Turbo parity may **repair**; severe damage → **quarantine**, no silent decrypt of suspicious data.
+- File **deleted or fully overwritten** → same as any other data on disk: you need an **offline copy** (USB, external drive, cloud with version history).
+
+**Recommended practice:** encrypt first → keep `.dnq` and keys **apart** → enable **Windows Controlled Folder Access** → use **3-2-1** backups.
 
 ---
 
 ## 📥 INSTALL
 
-**Exe:** [Releases](../../releases)  
-**Source:** `pip install -r requirements.txt` then `python DNQ_App.py`  
-**Build:** `build.bat` next to `DNQ_App.py`
+**Exe:** [Releases](../../releases) → `DNQ_HyperCipher.exe`
+
+**From source:**
+```bash
+pip install -r requirements.txt
+python DNQ_App.py
+```
+
+**Build:** run `build.bat` next to `DNQ_App.py`.
+
+```text
+cryptography >= 42
+argon2-cffi  >= 23
+numpy        >= 1.24   # optional
+zstandard    >= 0.22   # recommended (falls back to zlib)
+```
+
+**Manual Turbo update:** put `DNQ_App.py` and `dnq_auto.py` in the project root; put `dnq_turbo.py`, `dna_tri_cell.py`, and `bach_cau.py` under `core/`.
 
 ---
 
-## 🗂️ LAYOUT & WHAT TO REPLACE
+## 🗂️ LAYOUT
 
 ```
 DNAHyperCipher/
 ├── DNQ_App.py
-├── dnq_auto.py      ← root (cycles + HH:MM schedule)
+├── dnq_auto.py
+├── build.bat
 ├── README.md / README.en.md
-└── core/ …
+└── core/
+    ├── dnq_turbo.py          ← Turbo engine v22
+    ├── dna_tri_cell.py
+    ├── dna_hyper_cipher_qi.py
+    ├── helix_stream.py
+    ├── bach_cau.py
+    └── …
 ```
 
-| Deliverable file | Put it here |
-|---|---|
-| `README.md` | Repo root |
-| `README.en.md` | Repo root |
-| `dnq_auto.py` | Project **root** (same folder as `DNQ_App.py`) |
-
-No PIN-based anti-delete claim — see ransomware section above.
+Compression / parity: app settings (`~/.dnq92`), keys `level` (`fast` | `balanced` | `max`) and `parity` (`8` | `16` | `32` | `64` | `0`).
 
 ---
 
-## 🔐 HONEST SECURITY NOTES
+## 🔐 SECURITY NOTES
 
-- Real strength: **Argon2id + ChaCha20-Poly1305 + AES-256-GCM-SIV + HMAC**.  
-- DNA / HelixStream are custom **outer** layers; they cannot weaken AEAD. “Quantum Immune” is a name, not a proven post-quantum claim.  
-- Tri-Cell does not raise password-guess cost.  
-- Lose password **and** keyfile **and** `DNQR` = permanent loss.  
-- Ransomware: crypto protects **content**; backups + Controlled Folder Access protect against **deletion**.
+- Cryptographic strength comes from **Argon2id + ChaCha20-Poly1305 + AES-256-GCM + HMAC**.
+- DNA / HelixStream (when enabled) are keyed outer layers; they do not replace the standard AEADs.
+- Tri-Cell and parity serve **integrity and light repair**; they do not raise password-guessing cost.
+- Losing password, keyfile, **and** `DNQR-…` together means the content cannot be recovered.
+- Keep the keyfile and recovery key **separate** from the `.dnq` file.
 
 ---
 
 ## 🔧 CONTACT
 
 - **Author:** Thái Thông  
-- **Email:** [ThaiThongSJ@gmail.com](mailto:ThaiThongSJ@gmail.com)  
-- **Vietcombank** `9898661918` — **NGUYỄN NGỌC THÁI THÔNG**
+- **Email:** [ThaiThongSJ@gmail.com](mailto:ThaiThongSJ@gmail.com)
+
+**Vietcombank** `9898661918` — **NGUYỄN NGỌC THÁI THÔNG**
 
 ---
 
