@@ -147,6 +147,17 @@ Với file `.dnq` của DNA Hyper Cipher:
 
 **Thực hành khuyến nghị:** mã hóa trước → cất `.dnq` và khóa **tách chỗ** → bật **Windows Controlled Folder Access** → sao lưu **3-2-1**.
 
+### Bật Controlled Folder Access (Windows)
+
+Tính năng của Windows giúp giảm rủi ro app lạ **ghi đè / xóa** file trong thư mục được bảo vệ (không thay thế mã hóa hay backup).
+
+1. Mở **Windows Security** → **Virus & threat protection** → **Ransomware protection**.
+2. Bật **Controlled folder access**.
+3. **Protected folders** → thêm thư mục đang chứa file `.dnq` (nếu chưa nằm trong Documents / Desktop…).
+4. Nếu lần mã hóa sau DNQ bị chặn: **Allow an app through Controlled folder access** → chọn `DNQ_HyperCipher.exe`.
+
+Làm một lần là đủ; không cần bật lại sau mỗi lần mã hóa.
+
 ---
 
 ## 📥 CÀI ĐẶT & CHẠY

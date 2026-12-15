@@ -147,6 +147,17 @@ With a DNA Hyper Cipher `.dnq` file:
 
 **Recommended practice:** encrypt first → keep `.dnq` and keys **apart** → enable **Windows Controlled Folder Access** → use **3-2-1** backups.
 
+### Enable Controlled Folder Access (Windows)
+
+A Windows feature that reduces the risk of unknown apps **overwriting or deleting** files in protected folders (it does not replace encryption or backups).
+
+1. Open **Windows Security** → **Virus & threat protection** → **Ransomware protection**.
+2. Turn on **Controlled folder access**.
+3. Under **Protected folders**, add the folder that holds your `.dnq` files (if it is not already under Documents / Desktop…).
+4. If DNQ is blocked on a later encrypt: **Allow an app through Controlled folder access** → select `DNQ_HyperCipher.exe`.
+
+You only need to do this once; it is not required after every encryption.
+
 ---
 
 ## 📥 INSTALL
