@@ -1,13 +1,6 @@
-<div align="center">
-
-<img src="images/logo.png" width="140" alt="DNQ HyperCipher logo">
-
 # 🧬 DNA HYPER CIPHER
 
-**🌐 [English version](README.en.md)**
-
-**Mã hóa file & thư mục ngay trên máy bạn — không cần Internet, không máy chủ, không tài khoản.**  
-Kiến trúc nhiều lớp lấy cảm hứng từ ADN · lõi mật mã chuẩn · tự phát hiện, tự sửa & cách ly khi file bị can thiệp · **engine Turbo streaming** cho thư mục lớn.
+**🌐 [English version](README.en.md)** · Mã hóa file & thư mục ngay trên máy bạn — không cần Internet, không máy chủ, không tài khoản
 
 ![Version](https://img.shields.io/badge/Version-11.0-blue?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
@@ -16,13 +9,11 @@ Kiến trúc nhiều lớp lấy cảm hứng từ ADN · lõi mật mã chuẩn
 ![AEAD](https://img.shields.io/badge/AEAD-ChaCha20--Poly1305%20%2B%20AES--256--GCM-purple?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/100%25-Offline-orange?style=for-the-badge)
 
+> Kiến trúc nhiều lớp lấy cảm hứng từ ADN · lõi mật mã chuẩn · tự phát hiện, tự sửa & cách ly khi file bị can thiệp · **engine Turbo streaming** cho thư mục lớn.
+
 **[⬇️ Tải bản cài đặt (.exe)](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t)** · **[✨ Tính năng](#-tính-năng-cốt-lõi)** · **[⚡ Turbo](#-engine-turbo-v22)** · **[⏱️ Lịch tự động](#-tự-động-mã-hóa-theo-lịch--gmail)** · **[🛡️ Ransomware](#-về-ransomware)** · **[🔐 Bảo mật](#-ghi-chú-bảo-mật)**
 
-<br>
-
-<img src="images/screenshot-main.png" width="760" alt="Giao diện chính DNA Hyper Cipher">
-
-</div>
+![Giao diện chính DNA Hyper Cipher](images/screenshot-main.png)
 
 ---
 
@@ -98,9 +89,7 @@ Cả bốn chế độ đều dùng đủ lớp mật mã chuẩn. Khác nhau ch
 
 ## ⏰ TỰ ĐỘNG MÃ HÓA THEO LỊCH + GMAIL
 
-<div align="center">
-<img src="images/screenshot-auto.png" width="560" alt="Cửa sổ lịch tự động">
-</div>
+![Cửa sổ lịch tự động](images/screenshot-auto.png)
 
 1. Chọn **thư mục cần mã hóa** và **nơi lưu** bản `.dnq`.
 2. **Lặp lại mỗi** — `6 giờ` · `12 giờ` · `1 ngày` · `3 ngày` · `tuần` · `tháng` · `năm` (hoặc gõ `8 giờ`, `10 ngày`…).
@@ -223,9 +212,5 @@ Tùy chỉnh nén / parity: file settings của app (`~/.dnq92`), khóa `level` 
 
 ---
 
-<div align="center">
-
 **Cảm ơn bạn đã sử dụng DNA Hyper Cipher!** 🧬  
 Dữ liệu của bạn, trên máy của bạn, dưới sự kiểm soát của bạn.
-
-</div>

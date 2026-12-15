@@ -1,13 +1,6 @@
-<div align="center">
-
-<img src="images/logo.png" width="140" alt="DNQ HyperCipher logo">
-
 # 🧬 DNA HYPER CIPHER
 
-**🌐 [Phiên bản tiếng Việt](README.md)**
-
-**Encrypt files and folders on your own machine — no Internet, no server, no account.**  
-DNA-inspired multi-layer design · standard cryptographic core · detect, repair & quarantine · **Turbo streaming engine** for large folders.
+**🌐 [Phiên bản tiếng Việt](README.md)** · Encrypt files and folders on your own machine — no Internet, no server, no account
 
 ![Version](https://img.shields.io/badge/Version-11.0-blue?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
@@ -16,13 +9,11 @@ DNA-inspired multi-layer design · standard cryptographic core · detect, repair
 ![AEAD](https://img.shields.io/badge/AEAD-ChaCha20--Poly1305%20%2B%20AES--256--GCM-purple?style=for-the-badge)
 ![Offline](https://img.shields.io/badge/100%25-Offline-orange?style=for-the-badge)
 
+> DNA-inspired multi-layer design · standard cryptographic core · detect, repair & quarantine · **Turbo streaming engine** for large folders.
+
 **[⬇️ Download the .exe](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t)** · **[✨ Features](#-core-features)** · **[⚡ Turbo](#-turbo-engine-v22)** · **[⏰ Schedule](#-scheduled-auto-encryption--gmail)** · **[🛡️ Ransomware](#-about-ransomware)** · **[🔐 Security](#-security-notes)**
 
-<br>
-
-<img src="images/screenshot-main.png" width="760" alt="DNA Hyper Cipher main window">
-
-</div>
+![DNA Hyper Cipher main window](images/screenshot-main.png)
 
 ---
 
@@ -98,9 +89,7 @@ All four profiles use the full standard crypto stack. They differ mainly in fram
 
 ## ⏰ SCHEDULED AUTO-ENCRYPTION + GMAIL
 
-<div align="center">
-<img src="images/screenshot-auto.png" width="560" alt="Schedule window">
-</div>
+![Schedule window](images/screenshot-auto.png)
 
 1. Choose the **folder to encrypt** and **where to store** `.dnq` copies.
 2. **Repeat every** — `6 hours` · `12 hours` · `1 day` · `3 days` · `week` · `month` · `year` (or type `8 hours`, `10 days`…).
@@ -223,9 +212,5 @@ Compression / parity: app settings (`~/.dnq92`), keys `level` (`fast` | `balance
 
 ---
 
-<div align="center">
-
 **Thank you for using DNA Hyper Cipher!** 🧬  
 Your data, on your machine, under your control.
-
-</div>
