@@ -1,242 +1,357 @@
 # 🧬 DNA HYPER CIPHER
 
 <div align="center">
-<img src="images/logo.png" alt="DNA Hyper Cipher logo" width="96">
-</div>
 
-**🌐 [Phiên bản tiếng Việt](README.md)** · Encrypt files and folders on your own machine — no Internet, no server, no account
+**Encrypt files and folders locally — no account, no server, no Internet dependency**
 
-![Version](https://img.shields.io/badge/Version-12.5-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-12.6-blue?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![KDF](https://img.shields.io/badge/KDF-Argon2id-green?style=for-the-badge)
+![Engine](https://img.shields.io/badge/Engine-DNQT%20v24-green?style=for-the-badge)
 ![AEAD](https://img.shields.io/badge/AEAD-ChaCha20--Poly1305%20%2B%20AES--256--GCM-purple?style=for-the-badge)
-![Offline](https://img.shields.io/badge/100%25-Offline-orange?style=for-the-badge)
+![Offline](https://img.shields.io/badge/Encryption-Local-orange?style=for-the-badge)
 
-> DNA-inspired multi-layer design · standard cryptographic core · detect, repair & quarantine · **Turbo streaming engine** for large folders.
+**🌐 [Tiếng Việt](README.md)** ·
+[⬇️ Download DNQ_HyperCipher.exe](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t) ·
+[📦 GitHub](https://github.com/kcydvn-a11y/DNQ_HyperCipher) ·
+[🔐 Hardware key](HARDWARE_KEY.md) ·
+[🧱 Format](docs/FORMAT.md)
 
-**[⬇️ Download the .exe](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t)** · **[📦 GitHub](https://github.com/kcydvn-a11y/DNQ_HyperCipher)** · **[✨ Features](#-core-features)** · **[🖱️ Context menu](#-windows-context-menu)** · **[⚡ Turbo](#-turbo-engine-v22)** · **[⏰ Schedule](#-scheduled-auto-encryption--gmail)** · **[🛡️ Ransomware](#-about-ransomware)** · **[🔐 Security](#-security-notes)**
-
-![DNA Hyper Cipher main window](images/screenshot-main.png)
-
----
-
-## ✨ CORE FEATURES
-
-- **Encrypt a file or an entire folder** into one `.dnq`, streamed with bounded RAM.
-- **Password + keyfile + recovery key `DNQR-…`** (shown once at encrypt time).
-- **Turbo engine (DNQT v22)** — many times faster than the previous generation, near 1× size on already-compressed data.
-- **Detect, self-repair light damage, quarantine** on serious tampering; **white-cell** watches hash and `.seal`.
-- **Scheduled auto-encryption + Gmail** — pick a cycle and a time of day (e.g. `23:00`).
-- Optional random outer filename, Vietnamese / English UI, fast startup, opens legacy packages (v14–v21).
-- **Windows context menu** — quick encrypt, full encrypt and direct `.dnq` decrypt.
-- **Stream decryption** — bounded RAM, chunk authentication and reduced waiting time.
-- **Separate key management** — password, keyfile and recovery key can remain outside the `.dnq` package.
-- **Stable processing for large jobs** — 1 MiB chunks, bounded RAM and part-by-part scheduling.
-- **Portable executable** — the release needs no Python runtime or account.
-
----
-
-## 🖱️ WINDOWS CONTEXT MENU
-
-Release 12.5 supports direct actions from Windows Explorer:
-
-| Action | File | Folder |
-|---|:---:|:---:|
-| **Quick encrypt (DNQ HyperCipher)** | Yes | Yes |
-| **Full encrypt — configure in the app** | Yes | Yes |
-| **Decrypt (DNQ HyperCipher)** | `.dnq` only | No |
-
-<div align="center">
-<img src="images/menu1.png" alt="File context menu" width="49%">
-<img src="images/menu.png" alt="Folder context menu" width="49%">
 </div>
 
-The shell menu opens the app and loads the selected target. Password, keyfile, profile and destination are still shown for review before execution.
+---
+
+## ✨ Features verified in 12.6
+
+- Encrypt one file or an entire folder into a `.dnq` package.
+- Decrypt `.dnq` files and open DNQT v22/v23/v24 plus recognized legacy formats.
+- No account, server or activation is required for encryption/decryption.
+- Data is not sent to the Internet. Update checks fetch metadata only and do not transfer encrypted files.
+- Vietnamese / English UI with font sizing and dark theme.
+- Password, selected/generated keyfile and `DNQR-…` recovery key support.
+- Optional FIDO2/hardware security key support.
+- Create a key ZIP containing password, keyfile, recovery key and opening instructions.
+- Key ZIPs can use WinZip AES-256; encrypted data is never attached to Gmail.
+- Windows Explorer context menu for quick encrypt, Full encrypt and `.dnq` decrypt.
+- Drag and drop one file or folder into the window; dropping does not start an operation automatically.
+- Change password/keyfile in GUI or CLI without decrypting/re-encrypting the payload.
+- Copy passwords manually; clear the current clipboard after 60 seconds if it still contains the password.
+- Scheduled folder encryption, Windows Tasks, Gmail delivery, resumable jobs and multi-part packages.
+- Retain 1, 2, 3 or all older encrypted copies.
 
 ---
 
-## ⚡ TURBO ENGINE (v22)
+## 🖱️ Windows context menu
 
-The previous engine (v21) was too slow for very large folders because of pure-Python format layers and heavy parity. **Turbo keeps the real security stack** (Argon2id + ChaCha20-Poly1305 + AES-256-GCM) and rewrites the pipeline as a stream.
+DNQ installs shell entries under `HKCU`; Administrator privileges are not required.
 
-| | Previous (v21) | Turbo (v22) |
-|---|---|---|
-| Encrypt | ~1.5 MB/s | ~320 MB/s * |
-| Decrypt | ~1.6 MB/s | ~480 MB/s * |
-| Hard-to-compress data | ×3.76 size | ~×1.03 |
+| Action | File | Folder | `.dnq` |
+|---|:---:|:---:|:---:|
+| Quick encrypt | Yes | Yes | No |
+| Full encrypt – choose password in app | Yes | Yes | No |
+| Decrypt | No | No | Yes |
 
-\* Measured on a single-CPU test machine with data in cache; real disks are slower. Multi-core: compression and encryption run in parallel.
-
-**What Turbo adds**
-
-- **End-to-end streaming:** folder tar → block compression → 1 MiB chunks → dual AEAD → write. No full-size temp files; no old 20 GiB / 100k-file limits.
-- **Decrypt and extract folders as a stream** — the real output folder is renamed only after the final authentication check passes.
-- **Selectable compression:** `fast` / `balanced` / `max` (app settings). Example 62 MB source tree: tar.gz 15.2 MB · Turbo balanced 15.9 MB · Turbo max 12.0 MB.
-- **Parity repair:** default 1 chunk per 32 (+~3% size). Full mode uses denser parity. Header and trailer are mirrored at the end of the file.
-- **Legacy v21 files still open normally.**
-
-For ~1 TB trees, wall-clock speed is usually disk-bound (HDD ~100–150 MB/s, SSD much faster). The scheduler splits work into ~32 GiB parts so a shutdown only redoes the unfinished part.
+- Multiple selected files are queued in `~/.dnq92/queue`.
+- One worker processes queue items sequentially.
+- Unexpected errors go to `~/.dnq92/shell.log` and a visible dialog.
+- Disable with `"shell_menu": false` in `~/.dnq92/settings.json`.
+- Uninstall with `python dnq_shell.py uninstall`.
 
 ---
 
-## 🧱 ARCHITECTURE
+## ⚡ DNQT v24 / Turbo engine
 
-```
-Cryptographic strength = Argon2id × (ChaCha20-Poly1305 ⊕ AES-256-GCM) × HMAC
-Integrity              = Tri-Cell (detect + repair + quarantine) × white-cell
-Identity layer         = DNA / HelixStream (optional outer keyed layers)
-```
+DNQT v24 streams data and does not create a full-size temporary TAR or ciphertext copy.
 
 ```mermaid
 flowchart TD
-    A["📁 File / Folder"] --> B["📦 Pack + metadata"]
-    B --> C["🗜️ Block compression"]
-    C --> D["🔒 ChaCha20-Poly1305"]
-    D --> E["🔒 AES-256-GCM"]
-    E --> F["🛡️ Tri-Cell + parity"]
-    F --> G["💾 .dnq + .seal"]
-    G -.-> I["⚪ White-cell"]
-    I -.->|"hash/seal mismatch"| J["🚫 Quarantine"]
+    A["File or folder"] --> B["Streaming TAR / FileSource"]
+    B --> C["4 MiB compression blocks"]
+    C --> D["1 MiB data chunks"]
+    D --> E["AONT v24"]
+    E --> F["HelixStream"]
+    F --> G["ChaCha20-Poly1305"]
+    G --> H["AES-256-GCM"]
+    H --> I["Tri-Cell + parity"]
+    I --> J["PQ Cell"]
+    J --> K[".dnq package"]
 ```
 
+### Processing
+
+- Files are streamed directly.
+- Folders are TARed straight into the engine queue; no temporary full TAR file is written.
+- 4 MiB compression blocks.
+- 16 KiB sample probing for incompressible data.
+- 1 MiB encryption chunks.
+- `fast` uses zlib-1, `balanced` uses zstd-3 or zlib-6, `max` uses LZMA-6.
+- If compression is insufficient, RAW frames preserve data instead of uncontrolled expansion.
+- Blocks run on a bounded worker queue and results are emitted in order.
+
+### No advertising benchmarks
+
+Real throughput depends on CPU, RAM, compression, disk/USB/network speed and system load. README no longer presents old MB/s figures as guarantees.
+
 ---
 
-## 🎯 ENCRYPTION PROFILES
+## 🎯 Encryption profiles
 
-All four profiles use the full standard crypto stack. They differ mainly in frame / parity and (Full) Argon2id cost.
-
-| Profile | Notes | Use when |
+| Profile | Code parameters | Use |
 |---|---|---|
-| ⚖️ **Balanced** *(default)* | Turbo balanced, standard parity | Everyday |
-| 🧠 **Auto** | App picks parameters from size | Let the app decide |
-| ⚡ **Fast** | Throughput-oriented | Large files / folders |
-| 🏰 **Full** | Stronger Argon2id + denser parity | Highly sensitive data |
+| **Balanced / Qi** | DNQT, folder parity 32, HelixStream, all six layers | Everyday default |
+| **Auto** | Adaptive frame selection | Let the app choose |
+| **Fast** | Throughput-oriented, default `quick` verification | Large files/folders |
+| **Full** | Argon2id 4 passes/256 MiB, folder parity 8, default `full` verification | Sensitive data |
+
+Profiles change frame/parity and key cost, not AEAD integrity or the full security pipeline.
+
+### Verification after encryption
+
+`verify_after_encrypt` supports:
+
+- `full`: reread and authenticate payload, including the final authentication check.
+- `quick`: check header/key slots and structure/trailer without scanning all payload.
+- `none`: skip the reread.
+
+Fast defaults to `quick`; Balanced/Auto/Full default to `full`. Override with `~/.dnq92/settings.json`.
 
 ---
 
-## ⏰ SCHEDULED AUTO-ENCRYPTION + GMAIL
+## 🧱 Six real protection layers in DNQT
 
-![Schedule window](images/screenshot-auto.png)
+1. **Argon2id**: password/keyfile key derivation; Balanced uses 3 passes/128 MiB, Full uses 4 passes/256 MiB.
+2. **ChaCha20-Poly1305**: authenticated encryption with an independent key.
+3. **AES-256-GCM**: second AEAD layer; nonce uses File ID and chunk index.
+4. **HelixStream + AONT v24**: outer keyed shell and per-chunk All-or-Nothing Transform.
+5. **Tri-Cell + parity + Guardian**: damage detection, XOR parity repair and mirrored header/trailer plus HMAC Guardian.
+6. **PQ Cell**: X25519 + ML-KEM-768 bind the data key through a shared secret; it does not make weak passwords strong.
 
-1. Choose the **folder to encrypt** and **where to store** `.dnq` copies.
-2. **Repeat every** — `6 hours` · `12 hours` · `1 day` · `3 days` · `week` · `month` · `year` (or type `8 hours`, `10 days`…).
-3. **Run at** — time only `HH:MM` (e.g. `23:00`). Anchor = today at that time; if already past → tomorrow. Week + `23:00` ≈ weekly at 23:00.
-4. **Where keys go** — Gmail / this PC / both. **Old copies** — keep 1 / 2 / 3 / all.
-
-Quick buttons: **20:00 · 08:00 · 23:00**.
-
-**Key package** (zip): password + keyfile + one `DNQR-…` + how-to. **Encrypted data is never emailed.**
-
-**Scheduler improvements (12.5)**
-
-- Windows task fires at the **exact** scheduled time (plus a 5-minute safety grid); an open app also checks about every 20 seconds.
-- Table shows **folder names**; hover for full path, save location, status. **Time left** column + color by urgency (red ≤ 1 h, amber ≤ 24 h, cyan ≤ 7 days).
-- Multi-part packages **append incrementally**; resume after power loss.
-- Self-check with password+keyfile **and** recovery before treating a run as done.
-- Gmail app password stored with **DPAPI** on Windows.
-
-> Use a **16-character Gmail app password**, not your normal Gmail login password.
+`dnq_turbo.layers()` lists the protection layers present in a file. v22 has no AONT/PQ tail, v23 has PQ tail, and v24 has both AONT and PQ tail.
 
 ---
 
-## 🛡️ TRI-CELL & WHITE BLOOD CELL
+## 🔐 FIDO2 / YubiKey hardware factor
+
+This optional factor is **off by default**.
+
+### It is not a normal USB drive
+
+A dedicated FIDO2 key with `hmac-secret/PRF` support is required. A normal USB storage stick cannot produce the FIDO2 secret and does not replace keyfile/hardware-key usage.
+
+### How it works
+
+- Enrollment creates a credential ID and salt.
+- The key returns PRF/hmac-secret.
+- A 32-byte secret never leaves the authenticator.
+- HKDF-SHA512 derives a hardware secret, then it is mixed into the effective keyfile before Argon2id.
+- The `DNQR-…` recovery key also requires the same hardware factor.
+- A protected file is named `*.hw.dnq`.
+- Password/keyfile or recovery key alone cannot open the file after hardware protection is enabled.
+
+> ⚠️ Losing the hardware key for a `.hw.dnq` file means the file cannot be opened; recovery key alone is not enough.
+
+### FIDO/phone
+
+- USB/NFC or hybrid/QR requires Windows, WebAuthn and the phone/platform to support PRF/hmac-secret.
+- This build does not assume phone/passkey support unless the platform reaches that flow.
+- The app returns a clear error if the key is missing or unsupported.
+
+See [HARDWARE_KEY.md](HARDWARE_KEY.md).
+
+---
+
+## 🔄 Change password / keyfile
+
+Password/keyfile rewrapping supports DNQT v22/v23/v24:
+
+1. Select a `.dnq` file.
+2. Enter the current password.
+3. Select the current keyfile if the file uses one.
+4. Press **CHANGE PASSWORD/KEYFILE**.
+5. Enter a new password of at least 12 characters.
+6. Choose a new keyfile or leave it blank to keep the old keyfile.
+
+DNQ fully verifies the file before changing key slots. It preserves encrypted data and the recovery slot; for FIDO2 files, the hardware factor remains bound. Temporary free space roughly equal to the file size is required.
+
+CLI:
+
+```powershell
+python core\dnq_cli.py rewrap <file.dnq> [--old-keyfile <file>] [--new-keyfile <file>]
+```
+
+The recovery key cannot replace the current password for rewrapping.
+
+---
+
+## ⏰ Scheduled encryption + Gmail
+
+The scheduler supports:
+
+- Cycles: 6 hours, 12 hours, 1–3 days, week, month, year or custom interval text.
+- Fixed run time using `HH:MM`, for example `23:00`.
+- Windows Tasks for exact-time execution and a 5-minute task grid for resuming interrupted jobs.
+- A source snapshot before splitting work.
+- About 32 GiB per scheduled part.
+- New/changed source files are deferred to the next cycle.
+- Multi-part packages resume after reboot or interruption.
+- One shared recovery code for a multi-part encrypted job.
+- Store keys locally, email them through Gmail or use both.
+- 16-character Gmail app password.
+- Gmail app password stored with Windows DPAPI.
+- Keep 1/2/3/all older encrypted copies.
+- Point the save folder at Google Drive/OneDrive/Dropbox/USB for an off-host copy.
+
+Gmail receives only key ZIP data. Encrypted source data is not attached.
+
+---
+
+## 🧱 Format and metadata
+
+### DNQX
+
+New DNQ v12 files begin with wrapper `DNQX`, followed by the DNQT v24 magic.
+
+- Original name, file/folder type and original length stay in encrypted metadata.
+- Regular files receive random padding to the next 64 KiB boundary.
+- Maximum padding is under 64 KiB; exact multiples receive no extra padding.
+- Padding does not completely conceal size or compression characteristics.
+- Folders are not padded because TAR size varies.
+- Regular files use parity 1/64; folders default to 1/32.
+
+### DNQW
+
+Hardware-key files begin with `DNQW` and a DNQHW1 descriptor before DNQT.
+
+### Legacy
+
+- DNQT v22/v23/v24 are recognized.
+- Old DNQA metadata wrappers are supported.
+- Legacy files are not converted in place.
+- `tests/golden_v22.dnq` and `tests/golden_v23.dnq` are required compatibility fixtures.
+
+---
+
+## 🛡️ Tri-Cell, quarantine and integrity
 
 | Situation | Result |
 |---|---|
-| Wrong password / keyfile | Error only — **no** quarantine |
-| Light damage (within parity) | Self-repair + warning |
-| Serious tamper / truncated data | **Quarantine** |
-| Already quarantined | `DNQR` only + **confirmation** |
-| Hash or `.seal` mismatch / missing file | Alert or quarantine |
+| Wrong password/keyfile | Error only; no false quarantine |
+| Light damage within parity | Repair and continue verification |
+| Missing data or serious tampering | Quarantine |
+| Quarantined file | Recovery requires confirmation before opening |
+| Hash/seal mismatch | Alert or quarantine |
+| File deleted or fully overwritten | Requires an external backup; parity cannot replace it |
+
+Tri-Cell and parity detect, repair light damage or quarantine suspicious packages. They do not strengthen passwords, replace backup or restore deleted source blocks.
 
 ---
 
-## 🛡️ ABOUT RANSOMWARE
+## 🧯 Ransomware and Controlled Folder Access
 
-Ransomware usually does **not** break your encryption software. It copies or overwrites files, then demands money for *its* keys.
+Ransomware can overwrite or delete `.dnq`, keyfiles or backups even if it cannot break the encryption.
 
-With a DNA Hyper Cipher `.dnq` file:
+Recommended practice:
 
-- **Without password / keyfile / recovery key** → original content **cannot be read** (standard ciphertext).
-- Light local corruption → Tri-Cell / Turbo parity may **repair**; severe damage → **quarantine**, no silent decrypt of suspicious data.
-- File **deleted or fully overwritten** → same as any other data on disk: you need an **offline copy** (USB, external drive, cloud with version history).
+1. Encrypt first.
+2. Keep `.dnq`, keyfile and recovery in separate places.
+3. Use 3-2-1 backups.
+4. Enable Windows Controlled Folder Access.
+5. If DNQ is blocked, allow `DNQ_HyperCipher.exe` through the Windows Security setting.
 
-**Recommended practice:** encrypt first → keep `.dnq` and keys **apart** → enable **Windows Controlled Folder Access** → use **3-2-1** backups.
+Windows:
 
-### Enable Controlled Folder Access (Windows)
-
-A Windows feature that reduces the risk of unknown apps **overwriting or deleting** files in protected folders (it does not replace encryption or backups).
-
-1. Open **Windows Security** → **Virus & threat protection** → **Ransomware protection**.
-2. Turn on **Controlled folder access**.
-3. Under **Protected folders**, add the folder that holds your `.dnq` files (if it is not already under Documents / Desktop…).
-4. If DNQ is blocked on a later encrypt: **Allow an app through Controlled folder access** → select `DNQ_HyperCipher.exe`.
-
-You only need to do this once; it is not required after every encryption.
+1. Open **Windows Security** → **Virus & threat protection**.
+2. Open **Ransomware protection**.
+3. Turn on **Controlled folder access**.
+4. Add `.dnq`, key and output folders if needed.
+5. Use **Allow an app through Controlled folder access** for DNQ.
 
 ---
 
-## 📥 INSTALL
+## 📥 Installation & build
 
-**Release executable:** [DNQ_HyperCipher.exe](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t)
+### Run the release
 
-The release runs directly on Windows 10 / 11 64-bit. No Python or account is required. Internet is not required for encrypt/decrypt operations.
+Download [DNQ_HyperCipher.exe](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t).
 
-**Verify the executable:**
+Windows 10/11 can run the packaged executable directly. No account is required for encrypt/decrypt operations.
+
+### Build from source
 
 ```powershell
-Get-FileHash .\DNQ_HyperCipher.exe -Algorithm SHA256
+cd D:\MH\DNQ_v12.7\DNQ_v12.6\DNQ_build
+.\build.bat
 ```
 
-| Item | Value |
-|---|---|
-| Version | **12.5** |
-| Release date | **2026-12-23** |
-| Size | **36,326,111 bytes** |
-| SHA-256 | `1ccf598e4df365df20801a0b897dead8b77f0b4b1f3c1fafd2a06763f7e22c34` |
+The build creates a venv, verifies imports and encryption/decryption, creates a PyInstaller one-file EXE, runs self-test and signs release metadata with Ed25519.
+
+Results:
+
+```text
+DNQ_build\dist\DNQ_HyperCipher.exe
+DNQ_build\dist\selftest.log
+DNQ_build\release_ready\version.json
+DNQ_build\release_ready\release_manifest.json
+DNQ_build\release_ready\release_manifest.sig
+```
+
+### Test
+
+```powershell
+python tests\dnq_tests.py
+python tests\test_tri_cell.py
+python tests\test_update.py
+python tests\test_release_signing.py
+python tests\test_large_file_streaming.py
+python tests\test_helix_bach.py
+python tests\test_hwkey.py
+python tests\test_shell_progress.py
+```
+
+Format details: [docs/FORMAT.md](docs/FORMAT.md).
+Hardware details: [HARDWARE_KEY.md](HARDWARE_KEY.md).
 
 ---
 
-## 🗂️ LAYOUT
+## 🔄 Release updates
 
-```
-DNAHyperCipher/
-├── DNQ_App.py
-├── dnq_auto.py
-├── build.bat
-├── README.md / README.en.md
-└── core/
-    ├── dnq_turbo.py          ← Turbo engine v22
-    ├── dna_tri_cell.py
-    ├── dna_hyper_cipher_qi.py
-    ├── helix_stream.py
-    ├── bach_cau.py
-    └── …
-```
+- The app checks `version.json`, `release_manifest.json` and `release_manifest.sig` in the background.
+- Metadata is accepted only when `app_id` is correct and version is newer.
+- Download URL is accepted only for the DNQ GitHub release path or the expected Google Drive pattern.
+- Release manifest is Ed25519-signed and binds the version JSON hash.
+- Manifest binds SHA-256 and size for every EXE/ZIP artifact.
+- The app opens the download page after confirmation; it does not download or execute the EXE.
 
-Compression / parity: app settings (`~/.dnq92`), keys `level` (`fast` | `balanced` | `max`) and `parity` (`8` | `16` | `32` | `64` | `0`).
+The signing private key stays at `release_keys/release_ed25519.key` and must not be uploaded.
 
 ---
 
-## 🔐 SECURITY NOTES
+## 🔐 Security notes
 
-- Cryptographic strength comes from **Argon2id + ChaCha20-Poly1305 + AES-256-GCM + HMAC**.
-- DNA / HelixStream (when enabled) are keyed outer layers; they do not replace the standard AEADs.
-- Tri-Cell and parity serve **integrity and light repair**; they do not raise password-guessing cost.
-- Losing password, keyfile, **and** `DNQR-…` together means the content cannot be recovered.
-- Keep the keyfile and recovery key **separate** from the `.dnq` file.
+- Strong passwords are required; UI strength estimates are approximate and do not replace random long passwords.
+- Keyfile material is mixed with password derivation; keep `.dnq` and keyfile separate.
+- PQ Cell does not turn a weak password into a strong password.
+- HelixStream does not replace ChaCha20-Poly1305 or AES-256-GCM.
+- Tri-Cell/parity do not replace AEAD or backup.
+- Python/Windows cannot guarantee physical zeroization; DNQ removes secret worker references and provides a 60-second clipboard clearing behavior.
+- Losing password, keyfile and recovery key together means the data cannot be recovered.
+- Losing the FIDO2 key for a `.hw.dnq` file means no independent recovery path remains.
 
 ---
 
-## 🔧 CONTACT
+## 🔧 Contact
 
-- **Author:** Thái Thông  
+- **Author:** Thái Thông
 - **Email:** [ThaiThongSJ@gmail.com](mailto:ThaiThongSJ@gmail.com)
-
-**Vietcombank** `9898661918` — **NGUYỄN NGỌC THÁI THÔNG**
+- **Vietcombank:** `9898661918`
+- **Account name:** NGUYỄN NGỌC THÁI THÔNG
 
 ---
 
-**Thank you for using DNA Hyper Cipher!** 🧬  
-Your data, on your machine, under your control.
+<div align="center">
+
+**Thank you for using DNA HyperCipher!** 🧬
+
+*Your data, on your machine, under your control.*
+
+</div>

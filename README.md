@@ -1,242 +1,355 @@
 # 🧬 DNA HYPER CIPHER
 
 <div align="center">
-<img src="images/logo.png" alt="DNA Hyper Cipher logo" width="96">
-</div>
 
-**🌐 [English version](README.en.md)** · Mã hóa file & thư mục ngay trên máy bạn — không cần Internet, không máy chủ, không tài khoản
+**Mã hóa file & thư mục ngay trên máy — không tài khoản, không máy chủ, không phụ thuộc Internet**
 
-![Version](https://img.shields.io/badge/Version-12.5-blue?style=for-the-badge)
+![Version](https://img.shields.io/badge/Version-12.6-blue?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![KDF](https://img.shields.io/badge/KDF-Argon2id-green?style=for-the-badge)
+![Engine](https://img.shields.io/badge/Engine-DNQT%20v24-green?style=for-the-badge)
 ![AEAD](https://img.shields.io/badge/AEAD-ChaCha20--Poly1305%20%2B%20AES--256--GCM-purple?style=for-the-badge)
-![Offline](https://img.shields.io/badge/100%25-Offline-orange?style=for-the-badge)
+![Offline](https://img.shields.io/badge/Encryption-Local-orange?style=for-the-badge)
 
-> Kiến trúc nhiều lớp lấy cảm hứng từ ADN · lõi mật mã chuẩn · tự phát hiện, tự sửa & cách ly khi file bị can thiệp · **engine Turbo streaming** cho thư mục lớn.
+**🌐 [English](README.en.md)** ·
+[⬇️ Tải DNQ_HyperCipher.exe](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t) ·
+[📦 GitHub](https://github.com/kcydvn-a11y/DNQ_HyperCipher) ·
+[🔐 Khóa phần cứng](HARDWARE_KEY.md) ·
+[🧱 Định dạng](docs/FORMAT.md)
 
-**[⬇️ Tải bản cài đặt (.exe)](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t)** · **[📦 GitHub](https://github.com/kcydvn-a11y/DNQ_HyperCipher)** · **[✨ Tính năng](#-tính-năng-cốt-lõi)** · **[🖱️ Menu chuột phải](#-menu-chuột-phải)** · **[⚡ Turbo](#-engine-turbo-v22)** · **[⏱️ Lịch tự động](#-tự-động-mã-hóa-theo-lịch--gmail)** · **[🛡️ Ransomware](#-về-ransomware)** · **[🔐 Bảo mật](#-ghi-chú-bảo-mật)**
-
-![Giao diện chính DNA Hyper Cipher](images/screenshot-main.png)
-
----
-
-## ✨ TÍNH NĂNG CỐT LÕI
-
-- **Mã hóa file hoặc cả thư mục** → một file `.dnq`, streaming, RAM giới hạn.
-- **Mật khẩu + Keyfile + Khóa phục hồi `DNQR-…`** (hiện một lần khi mã hóa).
-- **Engine Turbo (DNQT v22)** — nhanh gấp nhiều lần bản cũ, dung lượng gần bằng file gốc với dữ liệu đã nén sẵn.
-- **Tự phát hiện + tự sửa hỏng nhẹ + cách ly** khi nghi can thiệp; **Bạch cầu** theo dõi hash và dấu `.seal`.
-- **Lịch tự động + Gmail** — chọn chu kỳ và giờ trong ngày (vd `23:00`).
-- Giấu tên gốc tùy chọn, song ngữ Việt / English, khởi động nhanh, mở được file đời cũ (v14–v21).
-- **Menu chuột phải Windows** — mã hóa nhanh hoặc mã hóa đầy đủ, giải mã trực tiếp file `.dnq`.
-- **Giải mã theo luồng** — tối ưu RAM, xác thực từng khối và giảm tốn thời gian chờ.
-- **Quản lý khóa tách chỗ** — mật khẩu, keyfile và khóa phục hồi có thể lưu/truyền riêng khỏi file `.dnq`.
-- **Chống treo khi chạy lớn** — xử lý theo khối 1 MiB, giới hạn RAM và chia tiến trình theo phần.
-- **Chạy portable** — bản `.exe` phát hành không cần Python hoặc tài khoản.
-
----
-
-## 🖱️ MENU CHUỘT PHẢI
-
-Bản 12.5 cho phép thao tác trực tiếp trong Windows Explorer:
-
-| Thao tác | File | Thư mục |
-|---|:---:|:---:|
-| **Mã hóa nhanh (DNQ HyperCipher)** | Có | Có |
-| **Mã hóa đầy đủ — cấu hình trong ứng dụng** | Có | Có |
-| **Giải mã (DNQ HyperCipher)** | Chỉ `.dnq` | Không |
-
-<div align="center">
-<img src="images/menu1.png" alt="Menu chuột phải file" width="49%">
-<img src="images/menu.png" alt="Menu chuột phải thư mục" width="49%">
 </div>
 
-Menu chuột phải mở ứng dụng và nạp mục đã chọn. Sau đó người dùng vẫn kiểm tra mật khẩu, keyfile, chế độ và nơi lưu trước khi bắt đầu.
+---
+
+## ✨ Tính năng thực tế trong phiên bản 12.6
+
+- Mã hóa một file hoặc toàn bộ thư mục thành gói `.dnq`.
+- Giải mã file `.dnq`, hỗ trợ DNQT v22/v23/v24 và mở các định dạng legacy được app nhận diện.
+- Không cần tài khoản, máy chủ hoặc kích hoạt để mã hóa/giải mã.
+- Không tự gửi dữ liệu qua Internet. Kiểm tra cập nhật là tùy chọn và chỉ lấy metadata từ GitHub.
+- Giao diện Việt/English, nút tăng/giảm chữ, chế độ nền tối.
+- Hỗ trợ mật khẩu, keyfile do người dùng tạo/chọn, và khóa phục hồi `DNQR-…`.
+- Hỗ trợ thêm khóa bảo mật FIDO2/hardware tùy chọn, gồm YubiKey/FIDO2 tương thích.
+- Tạo ZIP khóa chứa mật khẩu, keyfile, khóa phục hồi và hướng dẫn mở.
+- ZIP khóa có thể đặt mật khẩu riêng bằng WinZip AES-256; gói dữ liệu mã hóa không được gửi qua Gmail.
+- Menu chuột phải Windows cho mã hóa nhanh, mã hóa Full và giải mã `.dnq`.
+- Kéo/thả một file hoặc thư mục vào cửa sổ; thả vào không tự mã hóa/giải mã.
+- Đổi mật khẩu/keyfile ngay trong giao diện hoặc CLI mà không giải mã lại payload.
+- Sao chép mật khẩu thủ công, xóa clipboard hiện tại sau 60 giây nếu clipboard vẫn chứa đúng mật khẩu.
+- Lịch mã hóa thư mục, Task Windows, Gmail, tiếp tục sau gián đoạn và gói nhiều phần.
+- Lưu bản mã nhiều vòng: giữ 1/2/3/tất cả bản theo cấu hình.
 
 ---
 
-## ⚡ ENGINE TURBO (v22)
+## 🖱️ Menu chuột phải Windows
 
-Bản cũ (v21) chậm với thư mục rất lớn vì lớp định dạng viết bằng Python thuần và parity dày. **Turbo giữ nguyên lớp bảo mật thật** (Argon2id + ChaCha20-Poly1305 + AES-256-GCM) và viết lại đường xử lý theo luồng.
+DNQ tự cài mục shell theo `HKCU` và không yêu cầu quyền Administrator. Khi mở app, DNQ kiểm tra/cập nhật mục menu nếu cần.
 
-| | Bản cũ (v21) | Turbo (v22) |
-|---|---|---|
-| Mã hóa | ~1,5 MB/s | ~320 MB/s * |
-| Giải mã | ~1,6 MB/s | ~480 MB/s * |
-| File khó nén | phình ×3,76 | ~×1,03 |
+| Thao tác | File | Thư mục | `.dnq` |
+|---|:---:|:---:|:---:|
+| Mã hóa nhanh | Có | Có | Không |
+| Mã hóa Full – đặt mật khẩu trong app | Có | Có | Không |
+| Giải mã | Không | Không | Có |
 
-\* Đo trên máy thử 1 nhân CPU, dữ liệu trong cache; ổ đĩa thật sẽ chậm hơn. Nhiều nhân CPU: nén và mã hóa chạy song song.
-
-**Điểm nổi bật Turbo**
-
-- **Streaming end-to-end:** tar thư mục → nén theo khối → cắt khúc 1 MiB → hai lớp AEAD → ghi. Không file tạm cỡ dữ liệu, không giới hạn 20 GiB / 100.000 file như bản cũ.
-- **Giải mã & bung thư mục theo luồng** — thư mục đích chỉ đổi tên ra thật sau khi xác thực cuối đạt.
-- **Nén chọn mức:** `fast` / `balanced` / `max` (cài trong settings). Thư mục mã nguồn 62 MB tham khảo: tar.gz 15,2 MB · Turbo cân bằng 15,9 MB · Turbo max 12,0 MB.
-- **Parity tự sửa:** mặc định 1 khúc / 32 khúc (+~3% dung lượng). Chế độ Đầy đủ dùng parity dày hơn. Header và trailer có bản sao ở cuối file.
-- **File v21 cũ vẫn mở bình thường.**
-
-Với thư mục ~1 TB, tốc độ thực tế thường do ổ đĩa quyết định (HDD ~100–150 MB/s, SSD nhanh hơn). Lịch tự động chia phần ~32 GiB: tắt máy giữa chừng chỉ làm lại phần dở.
+- Chọn nhiều file sẽ được xếp vào hàng đợi `~/.dnq92/queue`.
+- Một tiến trình xử lý hàng đợi theo thứ tự.
+- Lỗi bất ngờ được ghi vào `~/.dnq92/shell.log` và hiển thị thông báo.
+- Có thể tắt bằng `"shell_menu": false` trong `~/.dnq92/settings.json`.
+- Gỡ bằng `python dnq_shell.py uninstall`.
 
 ---
 
-## 🧱 KIẾN TRÚC
+## ⚡ DNQT v24 / Engine Turbo
 
-```
-Bảo mật mật mã = Argon2id × (ChaCha20-Poly1305 ⊕ AES-256-GCM) × HMAC
-Toàn vẹn       = Tri-Cell (phát hiện + tự sửa + cách ly) × Bạch cầu
-Bản sắc        = lớp ADN / HelixStream (tùy chọn, chồng ngoài)
-```
+DNQT v24 đọc/gửi dữ liệu theo luồng và không tạo thư mục TAR hoặc ciphertext tạm có dung lượng bằng toàn bộ dữ liệu gốc.
 
 ```mermaid
 flowchart TD
-    A["📁 File / Thư mục"] --> B["📦 Gói + metadata"]
-    B --> C["🗜️ Nén theo khối"]
-    C --> D["🔒 ChaCha20-Poly1305"]
-    D --> E["🔒 AES-256-GCM"]
-    E --> F["🛡️ Tri-Cell + parity"]
-    F --> G["💾 .dnq + .seal"]
-    G -.-> I["⚪ Bạch cầu"]
-    I -.->|"hash/seal lệch"| J["🚫 Quarantine"]
+    A["File hoặc thư mục"] --> B["TAR streaming / FileSource"]
+    B --> C["Khối nén 4 MiB"]
+    C --> D["Khối dữ liệu 1 MiB"]
+    D --> E["AONT v24"]
+    E --> F["HelixStream"]
+    F --> G["ChaCha20-Poly1305"]
+    G --> H["AES-256-GCM"]
+    H --> I["Tri-Cell + parity"]
+    I --> J["PQ Cell"]
+    J --> K["Gói .dnq"]
 ```
 
+### Xử lý dữ liệu
+
+- File: đọc trực tiếp theo luồng.
+- Thư mục: tạo TAR thẳng vào hàng đợi engine, không tạo file TAR tạm.
+- Nén theo khối 4 MiB.
+- Dò dữ liệu khó nén bằng mẫu 16 KiB.
+- Khối mã hóa 1 MiB.
+- Compression: `fast` dùng zlib-1, `balanced` dùng zstd-3 hoặc zlib-6, `max` dùng LZMA-6.
+- Khi dữ liệu sau nén không giảm đủ, engine giữ khối RAW thay vì làm dữ liệu phồng.
+- Nhiều khối chạy song song, kết quả trả theo thứ tự, hàng đợi giới hạn để giữ RAM.
+
+### Không đo tốc độ bằng số quảng cáo
+
+Tốc độ thực tế phụ thuộc CPU, dung lượng RAM, nén, SSD/HDD/USB, kích thước file và tải hệ thống. README không đưa con số MB/s cũ vì chúng phụ thuộc máy đo và không dùng để biểu diễn bảo đảm hiệu suất.
+
 ---
 
-## 🎯 CHẾ ĐỘ MÃ HÓA
+## 🎯 Chế độ mã hóa
 
-Cả bốn chế độ đều dùng đủ lớp mật mã chuẩn. Khác nhau chủ yếu ở frame / parity và (Đầy đủ) chi phí Argon2id.
-
-| Chế độ | Ghi chú | Khi dùng |
+| Chế độ | Tham số trong code | Khi dùng |
 |---|---|---|
-| ⚖️ **Cân bằng** *(mặc định)* | Turbo balanced, parity chuẩn | Hằng ngày |
-| 🧠 **Tự động** | App chọn thông số theo dung lượng | Để app quyết |
-| ⚡ **Nhanh** | Ưu tiên thông lượng | File / thư mục lớn |
-| 🏰 **Đầy đủ** | Argon2id mạnh hơn + parity dày hơn | Dữ liệu rất nhạy cảm |
+| **Cân bằng / Qi** | DNQT, parity 32 cho thư mục, vỏ HelixStream, đủ 6 lớp | Mặc định hằng ngày |
+| **Tự động** | Chọn dung lượng frame tùy thích ứng | Muốn app tự chọn |
+| **Nhanh** | Tối đa throughput, mặc định xác thực `quick` | File/thư mục lớn |
+| **Đầy đủ** | Argon2id 4 vòng/256 MiB, parity thư mục 8, mặc định xác thực `full` | Dữ liệu nhạy cảm |
+
+Các chế độ không cắt bỏ lớp bảo mật. Chúng thay đổi chi phí Argon2id, frame/parity và cách xác thực sau mã hóa.
+
+### Kiểm tra sau mã hóa
+
+`verify_after_encrypt` có ba chế độ:
+
+- `full`: đọc lại và xác thực payload, kiểm tra xác thực cuối.
+- `quick`: kiểm tra header/khe khóa, cấu trúc và trailer, không quét toàn payload.
+- `none`: bỏ bước đọc lại.
+
+Fast mặc định `quick`; Cân bằng/Tự động/Full mặc định `full`. Có thể ghi đè bằng `~/.dnq92/settings.json`.
 
 ---
 
-## ⏰ TỰ ĐỘNG MÃ HÓA THEO LỊCH + GMAIL
+## 🧱 Sáu lớp bảo vệ thực sự trong DNQT
 
-![Cửa sổ lịch tự động](images/screenshot-auto.png)
+1. **Argon2id**: mật khẩu/keyfile đi qua KDF; chế độ thường dùng 3 vòng/128 MiB, Full dùng 4 vòng/256 MiB.
+2. **ChaCha20-Poly1305**: xác thực và mã hóa khối bằng khóa độc lập.
+3. **AES-256-GCM**: lớp AEAD thứ hai; nonce theo File ID và chỉ số khối.
+4. **Vỏ HelixStream + AONT v24**: vỏ chồng ngoài và All-or-Nothing Transform theo từng khối.
+5. **Tri-Cell + parity + Guardian**: phát hiện hỏng, parity XOR tự sửa một khối/nhóm, header/trailer dự phòng và HMAC Guardian.
+6. **PQ Cell**: X25519 + ML-KEM-768 ràng buộc khóa dữ liệu qua một shared secret; không thay mật khẩu yếu thành mạnh.
 
-1. Chọn **thư mục cần mã hóa** và **nơi lưu** bản `.dnq`.
-2. **Lặp lại mỗi** — `6 giờ` · `12 giờ` · `1 ngày` · `3 ngày` · `tuần` · `tháng` · `năm` (hoặc gõ `8 giờ`, `10 ngày`…).
-3. **Giờ chạy** — chỉ cần `HH:MM` (vd `23:00`). Mốc = hôm nay đúng giờ đó; nếu đã qua thì ngày mai. Chu kỳ tuần + `23:00` ≈ mỗi tuần vào 23:00.
-4. **Khóa để đâu** — Gmail / máy / cả hai. **Bản mã cũ** — giữ 1 / 2 / 3 / tất cả.
-
-Nút nhanh: **20:00 · 08:00 · 23:00**.
-
-**Gói khóa** (zip): mật khẩu + keyfile + một mã `DNQR-…` + hướng dẫn. **Dữ liệu mã hóa không gửi qua email.**
-
-**Cải tiến lịch (12.5)**
-
-- Task Windows đặt **đúng giờ** hẹn (thêm lưới an toàn 5 phút); app đang mở tự kiểm tra khoảng 20 giây.
-- Bảng lịch hiện **tên thư mục**; rê chuột xem đường dẫn đầy đủ, nơi lưu, trạng thái. Cột **Còn lại** + màu theo độ gần (đỏ ≤ 1 giờ, vàng ≤ 24 giờ, xanh ≤ 7 ngày).
-- Gói nhiều phần **nối dần**, tắt máy giữa chừng vẫn làm tiếp.
-- Tự kiểm tra mở lại bằng mật khẩu+keyfile **và** recovery trước khi coi là xong.
-- App password Gmail lưu bằng **DPAPI** trên Windows.
-
-> Dùng **mật khẩu ứng dụng Gmail 16 ký tự**, không dùng mật khẩu đăng nhập Gmail thường.
+`dnq_turbo.layers()` dùng để liệt kê lớp có thật trong file. File v22 không có AONT/PQ tail; file v23 có PQ tail; file v24 có cả AONT và PQ tail.
 
 ---
 
-## 🛡️ TRI-CELL & BẠCH CẦU
+## 🔐 Khóa bảo mật FIDO2 / YubiKey
+
+Tính năng khóa phần cứng là tùy chọn và **mặc định tắt**.
+
+### Không phải USB lưu trữ
+
+Bạn cần khóa FIDO2 chuyên dụng hỗ trợ `hmac-secret/PRF`, ví dụ YubiKey đời mới tương thích. USB lưu dữ liệu thường không tạo bí mật FIDO2 và không thay thế keyfile/hardware key.
+
+### Cách hoạt động
+
+- Đăng ký khóa tạo credential ID và salt.
+- Khóa trả PRF/hmac-secret; bí mật 32 byte không rời khỏi khóa.
+- Bí mật được HKDF-SHA512 rồi trộn vào effective keyfile trước Argon2id.
+- Khóa phục hồi `DNQR-…` cũng phải cùng khóa phần cứng mới mở được.
+- File bắt buộc khóa cứng được đánh dấu `.hw.dnq`.
+- Lúc giải mã, bỏ qua khóa phần cứng mà chỉ nhập mật khẩu/keyfile hoặc recovery không đủ để mở.
+
+> ⚠️ Mất khóa phần cứng của file `.hw.dnq` = mất khả năng mở file; không có recovery thay thế độc lập.
+
+### FIDO/điện thoại
+
+- Cắm USB/NFC hoặc luồng hybrid/QR chỉ hoạt động nếu Windows, WebAuthn và thiết bị đều hỗ trợ PRF/hmac-secret.
+- Phiên bản này không coi phone/passkey là chắc chắn hỗ trợ nếu hệ thống chỉ hiện “Insert your security key”.
+- Có thể thử luồng và nhận lỗi rõ ràng; không tự giả định thiết bị hỗ trợ.
+
+Xem hướng dẫn chi tiết: [HARDWARE_KEY.md](HARDWARE_KEY.md).
+
+---
+
+## 🔄 Đổi mật khẩu / keyfile
+
+Tính năng đổi thông tin đăng nhập áp dụng cho DNQT v22/v23/v24:
+
+1. Chọn file `.dnq`.
+2. Nhập mật khẩu hiện tại.
+3. Chọn keyfile hiện tại nếu file dùng keyfile.
+4. Bấm **ĐỔI MẬT KHẨU/KEYFILE**.
+5. Nhập mật khẩu mới tối thiểu 12 ký tự.
+6. Chọn keyfile mới hoặc để trống để giữ keyfile cũ.
+
+DNQ xác thực toàn bộ file trước khi cập nhật khe khóa. Khe mật khẩu/keyfile đổi; dữ liệu và khóa recovery được giữ nguyên. Nếu file dùng FIDO2, thao tác vẫn giữ yếu tố phần cứng. Cần dung lượng tạm xấp xỉ kích thước file.
+
+Lệnh CLI:
+
+```powershell
+python core\dnq_cli.py rewrap <file.dnq> [--old-keyfile <file>] [--new-keyfile <file>]
+```
+
+Khóa recovery không thay thế mật khẩu hiện tại để thao tác rewrap.
+
+---
+
+## ⏰ Lịch tự động + Gmail
+
+Scheduler:
+
+- Chu kỳ: 6 giờ, 12 giờ, 1–3 ngày, tuần, tháng, năm hoặc khoảng tùy nhập.
+- Giờ chạy `HH:MM`, ví dụ `23:00`.
+- Windows Task chạy đúng giờ; task lưới 5 phút giúp app tiếp tục job dở sau gián đoạn.
+- Thư mục nguồn được snapshot trước khi chia phần.
+- Mỗi phần dữ liệu khoảng 32 GiB; thay đổi/file mới được để chu kỳ sau.
+- Gói nhiều phần nối lại sau reboot hoặc gián đoạn.
+- Gói khóa ZIP chứa mật khẩu, keyfile và một recovery duy nhất cho job nhiều phần.
+- Có thể lưu trên máy, gửi Gmail hoặc cả hai.
+- Gmail dùng app password 16 ký tự.
+- App password Gmail được lưu bằng DPAPI trên Windows.
+- Bản mã cũ giữ 1/2/3/tất cả theo cấu hình.
+- Có thể trỏ thư mục lưu ra Google Drive/OneDrive/Dropbox/USB để có bản sao ngoài máy.
+
+Gmail chỉ nhận gói khóa. Dữ liệu mã hóa không được đính kèm vào email.
+
+---
+
+## 🧱 Định dạng và siêu dữ liệu
+
+### DNQX
+
+File DNQ v12 mới bắt đầu bằng wrapper `DNQX`, rồi magic DNQT v24.
+
+- Tên gốc, loại file/thư mục và độ dài nằm trong metadata đã mã hóa.
+- File thường được padding ngẫu nhiên đến bội 64 KiB.
+- Padding tối đa dưới 64 KiB; file đã đúng bội không thêm.
+- Metadata không che hoàn toàn kích thước hoặc đặc điểm nén.
+- Folder không padding vì TAR có kích thước thay đổi.
+- File thường dùng parity 1/64; thư mục mặc định 1/32.
+
+### DNQW
+
+File dùng khóa FIDO2 bắt đầu bằng `DNQW` và có descriptor DNQHW1 trước DNQT.
+
+### Legacy
+
+- DNQT v22/v23/v24 đều được đọc.
+- DNQA và wrapper đời cũ được nhận diện theo metadata cũ.
+- Không chuyển đổi file legacy tại chỗ.
+- `tests/golden_v22.dnq` và `tests/golden_v23.dnq` là fixture bắt buộc cho tương thích.
+
+---
+
+## 🛡️ Tri-Cell, quarantine và toàn vẹn
 
 | Tình huống | Kết quả |
 |---|---|
-| Sai mật khẩu / keyfile | Báo lỗi, **không** cách ly |
-| Hỏng nhẹ (trong khả năng parity) | Tự sửa + cảnh báo |
-| Can thiệp nặng / thiếu dữ liệu | **Quarantine** |
-| Đang quarantine | Chỉ mở bằng `DNQR` + **xác nhận** |
-| Hash hoặc `.seal` lệch / file mất | Cảnh báo hoặc quarantine |
+| Sai mật khẩu/keyfile | Báo lỗi, không tự quarantine |
+| Hỏng nhẹ trong khả năng parity | Tự sửa và tiếp tục xác thực |
+| Thiếu dữ liệu hoặc can thiệp nặng | Quarantine |
+| File đang quarantine | Recovery cần xác nhận trước khi mở |
+| Hash/seal lệch | Cảnh báo hoặc quarantine |
+| File bị xóa/ghi đè hoàn toàn | Cần bản sao backup; parity không thay thế backup |
+
+Tri-Cell và parity giúp phát hiện, sửa hỏng nhẹ hoặc cách ly dữ liệu nghi can thiệp. Không làm password mạnh hơn, không thay thế backup và không làm khóa mất còn có thể mở lại.
 
 ---
 
-## 🛡️ VỀ RANSOMWARE
+## 🧯 Ransomware và Controlled Folder Access
 
-Ransomware thường **không bẻ** phần mềm mã hóa của bạn. Chúng copy hoặc ghi đè file, rồi đòi tiền để “trả” khóa của chúng.
+Ransomware không làm password/phần cứng mạnh hơn, nhưng có thể ghi đè hoặc xóa file `.dnq`, khóa hoặc backup.
 
-Với file `.dnq` của DNA Hyper Cipher:
+Khuyến nghị:
 
-- **Không có mật khẩu / keyfile / khóa phục hồi** → nội dung gốc **không đọc được** (đã là ciphertext chuẩn).
-- File bị sửa nhẹ hoặc hỏng cục bộ → Tri-Cell / Turbo parity có thể **tự sửa** một phần; hỏng nặng → **cách ly**, không giải mã âm thầm.
-- File bị **xóa hoặc ghi đè hoàn toàn** → giống mọi dữ liệu trên ổ: cần **bản sao** (USB, ổ rời, cloud có lịch sử phiên bản).
+1. Mã hóa trước.
+2. Cất `.dnq`, keyfile và recovery ở ba nơi khác nhau.
+3. Dùng bản backup 3-2-1.
+4. Bật Windows Controlled Folder Access.
+5. Nếu app bị chặn ghi thư mục, cho `DNQ_HyperCipher.exe` vào danh sách app được phép.
 
-**Thực hành khuyến nghị:** mã hóa trước → cất `.dnq` và khóa **tách chỗ** → bật **Windows Controlled Folder Access** → sao lưu **3-2-1**.
+Chi tiết Windows:
 
-### Bật Controlled Folder Access (Windows)
-
-Tính năng của Windows giúp giảm rủi ro app lạ **ghi đè / xóa** file trong thư mục được bảo vệ (không thay thế mã hóa hay backup).
-
-1. Mở **Windows Security** → **Virus & threat protection** → **Ransomware protection**.
-2. Bật **Controlled folder access**.
-3. **Protected folders** → thêm thư mục đang chứa file `.dnq` (nếu chưa nằm trong Documents / Desktop…).
-4. Nếu lần mã hóa sau DNQ bị chặn: **Allow an app through Controlled folder access** → chọn `DNQ_HyperCipher.exe`.
-
-Làm một lần là đủ; không cần bật lại sau mỗi lần mã hóa.
+1. Mở **Windows Security** → **Virus & threat protection**.
+2. Mở **Ransomware protection**.
+3. Bật **Controlled folder access**.
+4. Thêm thư mục `.dnq`, khóa và output nếu cần.
+5. Nếu DNQ bị chặn, dùng **Allow an app through Controlled folder access**.
 
 ---
 
-## 📥 CÀI ĐẶT & CHẠY
+## 📥 Cài đặt & build
 
-**Exe phát hành:** [DNQ_HyperCipher.exe](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t)
+### Chạy bản phát hành
 
-Bản phát hành chạy trực tiếp trên Windows 10 / 11 64-bit, không cần cài Python hoặc tài khoản. Dữ liệu mã hóa không cần Internet.
+Tải [DNQ_HyperCipher.exe](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t).
 
-**Xác minh file phát hành:**
+Windows 10/11 có thể chạy trực tiếp nếu build đã đóng gói đầy đủ. Không cần tài khoản để mã hóa/giải mã.
+
+### Build từ mã nguồn
 
 ```powershell
-Get-FileHash .\DNQ_HyperCipher.exe -Algorithm SHA256
+cd D:\MH\DNQ_v12.7\DNQ_v12.6\DNQ_build
+.\build.bat
 ```
 
-| Mục | Giá trị |
-|---|---|
-| Phiên bản | **12.5** |
-| Ngày phát hành | **23/12/2026** |
-| Kích thước | **36.326.111 bytes** |
-| SHA-256 | `1ccf598e4df365df20801a0b897dead8b77f0b4b1f3c1fafd2a06763f7e22c34` |
+Build tự tạo môi trường venv, kiểm tra import và self-test, đóng gói PyInstaller, rồi ký metadata release bằng Ed25519.
+
+Kết quả:
+
+```text
+DNQ_build\dist\DNQ_HyperCipher.exe
+DNQ_build\dist\selftest.log
+DNQ_build\release_ready\version.json
+DNQ_build\release_ready\release_manifest.json
+DNQ_build\release_ready\release_manifest.sig
+```
+
+### Kiểm thử
+
+```powershell
+python tests\dnq_tests.py
+python tests\test_tri_cell.py
+python tests\test_update.py
+python tests\test_release_signing.py
+python tests\test_large_file_streaming.py
+python tests\test_helix_bach.py
+python tests\test_hwkey.py
+python tests\test_shell_progress.py
+```
+
+Chi tiết format: [docs/FORMAT.md](docs/FORMAT.md).
+Chi tiết hardware: [HARDWARE_KEY.md](HARDWARE_KEY.md).
 
 ---
 
-## 🗂️ CẤU TRÚC
+## 🔄 Cập nhật bản phát hành
 
-```
-DNAHyperCipher/
-├── DNQ_App.py
-├── dnq_auto.py
-├── build.bat
-├── README.md / README.en.md
-└── core/
-    ├── dnq_turbo.py          ← engine Turbo v22
-    ├── dna_tri_cell.py
-    ├── dna_hyper_cipher_qi.py
-    ├── helix_stream.py
-    ├── bach_cau.py
-    └── …
-```
+- App kiểm tra `version.json`, `release_manifest.json` và `release_manifest.sig` trong nền.
+- Metadata chỉ được chấp nhận khi `app_id` đúng và version mới hơn.
+- Download link chỉ chấp nhận GitHub Releases thuộc repo DNQ hoặc Google Drive đúng mẫu.
+- Manifest được ký Ed25519; signature ràng buộc manifest và SHA-256 của `version.json`.
+- Manifest ràng buộc SHA-256 và kích thước EXE/ZIP.
+- App mở trang tải sau khi người dùng xác nhận, không tự tải hoặc chạy EXE.
 
-Tùy chỉnh nén / parity: file settings của app (`~/.dnq92`), khóa `level` (`fast` | `balanced` | `max`) và `parity` (`8` | `16` | `32` | `64` | `0`).
+Private key phát hành được giữ trong `release_keys/release_ed25519.key` và không được upload.
 
 ---
 
-## 🔐 GHI CHÚ BẢO MẬT
+## 🔐 Ghi chú bảo mật
 
-- Độ mạnh mật mã dựa trên **Argon2id + ChaCha20-Poly1305 + AES-256-GCM + HMAC**.
-- Lớp ADN / HelixStream (khi bật) là lớp ngoài có khóa; không thay thế AEAD chuẩn.
-- Tri-Cell và parity phục vụ **toàn vẹn và phục hồi hỏng nhẹ**, không làm mật khẩu khó đoán hơn.
-- Mất đồng thời mật khẩu, keyfile và `DNQR-…` → không khôi phục được nội dung.
-- Nên giữ keyfile và khóa phục hồi **tách** khỏi file `.dnq`.
+- Mật khẩu mạnh là bắt buộc; estimate bits trong UI chỉ là ước lượng, không thay thế mật khẩu ngẫu nhiên dài.
+- Keyfile được băm/trộn vào KDF cùng mật khẩu; file `.dnq` và keyfile không nên đặt cùng ổ/lần backup.
+- PQ Cell không biến mật khẩu yếu thành mạnh.
+- Vỏ ADN/HelixStream không thay thế ChaCha20-Poly1305 và AES-256-GCM.
+- Tri-Cell/parity không thay thế AEAD hoặc backup.
+- Đội Python/Windows không cung cấp bảo đảm zeroization vật lý; app xóa tham chiếu secret trong worker và clipboard có cơ chế xóa sau 60 giây nếu vẫn đúng mật khẩu.
+- Mất đồng thời password, keyfile và recovery: dữ liệu không thể khôi phục.
+- Mất khóa FIDO2 của file `.hw.dnq`: không có recovery thay thế độc lập.
 
 ---
 
-## 🔧 LIÊN HỆ
+## 🔧 Liên hệ
 
-- **Tác giả:** Thái Thông  
+- **Tác giả:** Thái Thông
 - **Email:** [ThaiThongSJ@gmail.com](mailto:ThaiThongSJ@gmail.com)
-
-**Vietcombank** `9898661918` — **NGUYỄN NGỌC THÁI THÔNG**
+- **Vietcombank:** `9898661918`
+- **Chủ tài khoản:** NGUYỄN NGỌC THÁI THÔNG
 
 ---
 
-**Cảm ơn bạn đã sử dụng DNA Hyper Cipher!** 🧬  
-Dữ liệu của bạn, trên máy của bạn, dưới sự kiểm soát của bạn.
+<div align="center">
+
+**Cảm ơn bạn đã sử dụng DNA HyperCipher!** 🧬
+
+*Dữ liệu của bạn, trên máy của bạn, dưới sự kiểm soát của bạn.*
+
+</div>
