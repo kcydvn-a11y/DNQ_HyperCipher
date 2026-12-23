@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DNQ HyperCipher 12.6 - streaming file and folder encryption for Windows.">
+  <title>DNA HYPER CIPHER - DNQ 12.6</title>
+  <style>
+    :root{--bg:#07111f;--panel:#0d1b2d;--line:#1d3552;--text:#eaf2ff;--muted:#9fb3cb;--cyan:#53b8ff;--green:#55d6a5;--yellow:#ffd166}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 50% 0%,#10294a 0,#07111f 42%,#050a12 100%);color:var(--text)}
+    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1050px;margin:auto;padding:24px}
+    nav{display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px}.nav-link,.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#0b1728;color:var(--text);font-weight:700}
+    .nav-link:hover,.btn:hover{text-decoration:none;border-color:#3d78a9}.btn-primary{background:linear-gradient(135deg,#168cff,#0b67c8);border-color:#168cff}.btn-secondary{background:#10243b}
+    header{text-align:center;padding:26px 14px 18px}header img.logo{width:92px;height:92px}.title{font-size:clamp(32px,7vw,54px);letter-spacing:3px;margin:14px 0 8px}.subtitle{color:var(--muted);font-size:18px}.badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px 0}.badge{font-size:13px;padding:7px 10px;border-radius:999px;background:#10243b;border:1px solid var(--line)}
+    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}.hero-shot{width:min(760px,100%);display:block;margin:24px auto 0;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 60px #0008}
+    section{margin:32px 0}.panel{background:linear-gradient(145deg,#0d1b2d,#091421);border:1px solid var(--line);border-radius:14px;padding:20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:#091727;border:1px solid #18304b;border-radius:11px;padding:16px}.card h3{margin-top:0;color:#aadaff}.card p{color:var(--muted);line-height:1.6}
+    h2{border-bottom:1px solid var(--line);padding-bottom:10px}table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:10px;text-align:left}th{background:#10243b}.layers{counter-reset:item}.layers li{counter-increment:item;margin:10px 0;padding-left:4px}.layers li::marker{content:counter(item) ". ";color:var(--cyan);font-weight:bold}
+    .screenshot-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.screenshot-row img{width:100%;border:1px solid var(--line);border-radius:10px}
+    .warning{border-left:4px solid var(--yellow);background:#241d09;padding:14px}.footer{text-align:center;color:var(--muted);padding:28px 0 12px}
+    @media(max-width:720px){.grid,.screenshot-row{grid-template-columns:1fr}.wrap{padding:16px}.title{font-size:38px}.subtitle{font-size:16px}nav{justify-content:center}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav aria-label="Language"><a class="nav-link" href="index.html">Tiếng Việt</a><a class="nav-link" href="https://github.com/kcydvn-a11y/DNQ_HyperCipher/blob/main/README.en.md">GitHub README</a></nav>
+    <header>
+      <img class="logo" src="images/logo.png" alt="DNA HyperCipher logo">
+      <h1 class="title">DNA HYPER CIPHER</h1>
+      <div class="subtitle">Encrypt files and folders locally — no account, no server, no Internet dependency</div>
+      <div class="badges"><span class="badge">Version 12.6</span><span class="badge">Windows 10/11</span><span class="badge">DNQT v24</span><span class="badge">Argon2id</span><span class="badge">ChaCha20-Poly1305</span><span class="badge">AES-256-GCM</span></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&amp;export=download&amp;confirm=t">⬇️ Download DNQ_HyperCipher.exe</a>
+        <a class="btn btn-secondary" href="https://github.com/kcydvn-a11y/DNQ_HyperCipher">📦 GitHub source</a>
+      </div>
+      <img class="hero-shot" src="images/screenshot-main.png" alt="DNQ HyperCipher main window">
+    </header>
+
+    <section><h2>✨ Features verified in 12.6</h2><div class="grid">
+      <div class="card"><h3>Encrypt & decrypt</h3><p>Encrypt a file or entire folder into a <code>.dnq</code> package. Stream decryption supports DNQT v22/v23/v24 and recognized legacy wrappers.</p></div>
+      <div class="card"><h3>Flexible keys</h3><p>Password, selected/generated keyfile, <code>DNQR-…</code> recovery key, key ZIP and optional FIDO2 hardware factor.</p></div>
+      <div class="card"><h3>Windows Explorer</h3><p>Context menu for quick encrypt, Full encrypt and <code>.dnq</code> decrypt. Multiple files are queued sequentially.</p></div>
+      <div class="card"><h3>Scheduling & Gmail</h3><p>Windows Tasks, custom cycles, resumable multi-part jobs and key storage on PC/Gmail or both.</p></div>
+      <div class="card"><h3>Change credentials</h3><p>Rewrap password/keyfile in GUI or CLI without decrypting/re-encrypting the payload; encrypted data and recovery slot are preserved.</p></div>
+      <div class="card"><h3>Drag & drop</h3><p>Drop one file or folder into the window to select it. Dropping never starts an operation automatically.</p></div>
+    </div></section>
+
+    <section><h2>⚡ DNQT v24 Turbo engine</h2><div class="panel">
+      <p>DNQT v24 streams file/folder data with 4 MiB compression blocks, 1 MiB encryption chunks, AONT, HelixStream, parity, PQ Cell and bounded memory. Folders are TARed straight into the engine queue; no full-size temporary TAR or ciphertext copy is created.</p>
+      <ol class="layers">
+        <li>Argon2id: 3 passes/128 MiB or Full 4 passes/256 MiB.</li>
+        <li>ChaCha20-Poly1305 authenticates each chunk.</li>
+        <li>AES-256-GCM uses an independent key.</li>
+        <li>HelixStream and per-chunk AONT v24.</li>
+        <li>Tri-Cell, parity, mirrored header/trailer and HMAC Guardian.</li>
+        <li>PQ Cell: X25519 + ML-KEM-768 bind the data key.</li>
+      </ol>
+    </div></section>
+
+    <section><h2>🔐 FIDO2 hardware key — optional</h2><div class="warning">
+      <strong>Not a regular USB storage drive.</strong> It requires a dedicated FIDO2 key supporting <code>hmac-secret/PRF</code>. The authenticator produces a 32-byte secret, mixed into the effective keyfile before Argon2id. Hardware-protected files use <code>.hw.dnq</code>; losing the key makes the file permanently inaccessible, including through recovery.
+    </div></section>
+
+    <section><h2>🖱️ Context menu & scheduler</h2><div class="screenshot-row">
+      <img src="images/menu1.png" alt="File context menu">
+      <img src="images/screenshot-auto.png" alt="Scheduled encryption window">
+    </div></section>
+
+    <section><h2>📥 Installation & verification</h2><div class="panel">
+      <p>Download <a href="https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&amp;export=download&amp;confirm=t">DNQ_HyperCipher.exe</a>. Run directly on Windows 10/11; no account is required for encrypt/decrypt operations.</p>
+      <table><tbody>
+        <tr><th>Version</th><td>12.6</td></tr>
+        <tr><th>Release date</th><td>2026-12-23</td></tr>
+        <tr><th>SHA-256</th><td><code>1ccf598e4df365df20801a0b897dead8b77f0b4b1f3c1fafd2a06763f7e22c34</code></td></tr>
+      </tbody></table>
+    </div></section>
+
+    <section><h2>🛡️ Integrity & backup</h2><p>Parity repairs light damage; serious tampering or missing data causes quarantine. Deleted or fully overwritten ciphertext still requires a backup; parity cannot replace it. Keep <code>.dnq</code>, keyfile, recovery and backup separated, use 3-2-1 backups and Windows Controlled Folder Access.</p></section>
+
+    <div class="footer">Author: Thái Thông · <a href="mailto:ThaiThongSJ@gmail.com">ThaiThongSJ@gmail.com</a><br>Your data, on your machine, under your control.</div>
+  </div>
+</body>
+</html>

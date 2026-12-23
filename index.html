@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="DNQ HyperCipher 12.6 - mã hóa file và thư mục trên Windows theo luồng.">
+  <title>DNA HYPER CIPHER - DNQ 12.6</title>
+  <style>
+    :root{--bg:#07111f;--panel:#0d1b2d;--line:#1d3552;--text:#eaf2ff;--muted:#9fb3cb;--cyan:#53b8ff;--green:#55d6a5;--yellow:#ffd166}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:radial-gradient(circle at 50% 0%,#10294a 0,#07111f 42%,#050a12 100%);color:var(--text)}
+    a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1050px;margin:auto;padding:24px}
+    nav{display:flex;justify-content:flex-end;gap:10px;margin-bottom:12px}.nav-link,.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;padding:10px 14px;background:#0b1728;color:var(--text);font-weight:700}
+    .nav-link:hover,.btn:hover{text-decoration:none;border-color:#3d78a9}.btn-primary{background:linear-gradient(135deg,#168cff,#0b67c8);border-color:#168cff}.btn-secondary{background:#10243b}
+    header{text-align:center;padding:26px 14px 18px}header img.logo{width:92px;height:92px}.title{font-size:clamp(32px,7vw,54px);letter-spacing:3px;margin:14px 0 8px}.subtitle{color:var(--muted);font-size:18px}.badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:18px 0}.badge{font-size:13px;padding:7px 10px;border-radius:999px;background:#10243b;border:1px solid var(--line)}
+    .actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:18px}.hero-shot{width:min(760px,100%);display:block;margin:24px auto 0;border:1px solid var(--line);border-radius:12px;box-shadow:0 20px 60px #0008}
+    section{margin:32px 0}.panel{background:linear-gradient(145deg,#0d1b2d,#091421);border:1px solid var(--line);border-radius:14px;padding:20px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:#091727;border:1px solid #18304b;border-radius:11px;padding:16px}.card h3{margin-top:0;color:#aadaff}.card p{color:var(--muted);line-height:1.6}
+    h2{border-bottom:1px solid var(--line);padding-bottom:10px}table{width:100%;border-collapse:collapse}th,td{border:1px solid var(--line);padding:10px;text-align:left}th{background:#10243b}.layers{counter-reset:item}.layers li{counter-increment:item;margin:10px 0;padding-left:4px}.layers li::marker{content:counter(item) ". ";color:var(--cyan);font-weight:bold}
+    .screenshot-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.screenshot-row img{width:100%;border:1px solid var(--line);border-radius:10px}
+    .warning{border-left:4px solid var(--yellow);background:#241d09;padding:14px}.footer{text-align:center;color:var(--muted);padding:28px 0 12px}
+    @media(max-width:720px){.grid,.screenshot-row{grid-template-columns:1fr}.wrap{padding:16px}.title{font-size:38px}.subtitle{font-size:16px}nav{justify-content:center}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav aria-label="Ngôn ngữ"><a class="nav-link" href="en.html">English</a><a class="nav-link" href="https://github.com/kcydvn-a11y/DNQ_HyperCipher/blob/main/README.md">GitHub README</a></nav>
+    <header>
+      <img class="logo" src="images/logo.png" alt="DNA HyperCipher logo">
+      <h1 class="title">DNA HYPER CIPHER</h1>
+      <div class="subtitle">Mã hóa file & thư mục ngay trên máy — không tài khoản, không máy chủ, không phụ thuộc Internet</div>
+      <div class="badges"><span class="badge">Phiên bản 12.6</span><span class="badge">Windows 10/11</span><span class="badge">DNQT v24</span><span class="badge">Argon2id</span><span class="badge">ChaCha20-Poly1305</span><span class="badge">AES-256-GCM</span></div>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&amp;export=download&amp;confirm=t">⬇️ Tải DNQ_HyperCipher.exe</a>
+        <a class="btn btn-secondary" href="https://github.com/kcydvn-a11y/DNQ_HyperCipher">📦 Mã nguồn GitHub</a>
+      </div>
+      <img class="hero-shot" src="images/screenshot-main.png" alt="Giao diện chính DNQ HyperCipher">
+    </header>
+
+    <section><h2>✨ Tính năng thực tế trong 12.6</h2><div class="grid">
+      <div class="card"><h3>Mã hóa & giải mã</h3><p>File hoặc toàn bộ thư mục thành gói <code>.dnq</code>. Giải mã theo luồng; hỗ trợ DNQT v22/v23/v24 và wrapper legacy.</p></div>
+      <div class="card"><h3>Khóa linh hoạt</h3><p>Mật khẩu, keyfile do người dùng tạo/chọn, khóa phục hồi <code>DNQR-…</code>, ZIP khóa và khóa FIDO2 tùy chọn.</p></div>
+      <div class="card"><h3>Windows Explorer</h3><p>Menu chuột phải mã hóa nhanh, mã hóa Full và giải mã <code>.dnq</code>. Chọn nhiều file được xếp vào hàng đợi.</p></div>
+      <div class="card"><h3>Lịch & Gmail</h3><p>Task Windows, chu kỳ tùy chọn, gói nhiều phần tiếp tục sau gián đoạn, lưu khóa máy/Gmail hoặc cả hai.</p></div>
+      <div class="card"><h3>Đổi mật khẩu</h3><p>Rewrap mật khẩu/keyfile ngay trong giao diện hoặc CLI mà không giải mã lại toàn bộ payload; giữ dữ liệu và recovery slot.</p></div>
+      <div class="card"><h3>Drag & drop</h3><p>Kéo một file hoặc thư mục vào cửa sổ để chọn nguồn. Thả file không tự khởi chạy mã hóa/giải mã.</p></div>
+    </div></section>
+
+    <section><h2>⚡ Engine DNQT v24</h2><div class="panel">
+      <p>DNQT v24 stream file/thư mục với khối nén 4 MiB, khối mã hóa 1 MiB, AONT, HelixStream, parity, PQ Cell và RAM giới hạn. Thư mục được TAR thẳng vào hàng đợi, không tạo TAR hoặc ciphertext tạm bằng dung lượng toàn bộ dữ liệu.</p>
+      <ol class="layers">
+        <li>Argon2id: 3 vòng/128 MiB hoặc Full 4 vòng/256 MiB.</li>
+        <li>ChaCha20-Poly1305 xác thực từng khối.</li>
+        <li>AES-256-GCM với khóa độc lập.</li>
+        <li>HelixStream + AONT v24 theo từng khối.</li>
+        <li>Tri-Cell, parity, header/trailer dự phòng và HMAC Guardian.</li>
+        <li>PQ Cell: X25519 + ML-KEM-768 ràng buộc khóa dữ liệu.</li>
+      </ol>
+    </div></section>
+
+    <section><h2>🔐 Khóa bảo mật FIDO2 — tùy chọn</h2><div class="warning">
+      <strong>Không phải USB lưu dữ liệu.</strong> Cần khóa FIDO2 chuyên dụng hỗ trợ <code>hmac-secret/PRF</code>. Bí mật 32 byte do thiết bị sinh ra, trộn vào effective keyfile trước Argon2id. File bảo vệ khóa cứng có đuôi <code>.hw.dnq</code>; mất khóa = mất khả năng mở file, kể cả khóa recovery.
+    </div></section>
+
+    <section><h2>🖱️ Menu & lịch tự động</h2><div class="screenshot-row">
+      <img src="images/menu1.png" alt="Menu chuột phải file">
+      <img src="images/screenshot-auto.png" alt="Cửa sổ lịch tự động">
+    </div></section>
+
+    <section><h2>📥 Cài đặt & xác minh</h2><div class="panel">
+      <p>Tải <a href="https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&amp;export=download&amp;confirm=t">DNQ_HyperCipher.exe</a>. Chạy trực tiếp trên Windows 10/11; không cần tài khoản để mã hóa/giải mã.</p>
+      <table><tbody>
+        <tr><th>Phiên bản</th><td>12.6</td></tr>
+        <tr><th>Ngày phát hành</th><td>23/12/2026</td></tr>
+        <tr><th>SHA-256</th><td><code>1ccf598e4df365df20801a0b897dead8b77f0b4b1f3c1fafd2a06763f7e22c34</code></td></tr>
+      </tbody></table>
+    </div></section>
+
+    <section><h2>🛡️ Toàn vẹn & backup</h2><p>Parity giúp sửa hỏng nhẹ; can thiệp nặng hoặc thiếu dữ liệu sẽ quarantine. Hỏng nặng/xóa/ghi đè hoàn toàn vẫn cần bản backup. Khuyến nghị giữ <code>.dnq</code>, keyfile, recovery và backup ở nơi tách nhau, sử dụng 3-2-1 và Windows Controlled Folder Access.</p></section>
+
+    <div class="footer">Tác giả: Thái Thông · <a href="mailto:ThaiThongSJ@gmail.com">ThaiThongSJ@gmail.com</a><br>Dữ liệu của bạn, trên máy của bạn, dưới sự kiểm soát của bạn.</div>
+  </div>
+</body>
+</html>
