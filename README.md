@@ -15,7 +15,7 @@
 
 > Kiến trúc nhiều lớp lấy cảm hứng từ ADN · lõi mật mã chuẩn · tự phát hiện, tự sửa & cách ly khi file bị can thiệp · **engine Turbo streaming** cho thư mục lớn.
 
-**[⬇️ Tải bản cài đặt (.exe)](https://github.com/kcydvn-a11y/DNQ_HyperCipher/releases/latest/download/DNQ_HyperCipher.exe)** · **[📦 GitHub Releases](https://github.com/kcydvn-a11y/DNQ_HyperCipher/releases)** · **[✨ Tính năng](#-tính-năng-cốt-lõi)** · **[🖱️ Menu chuột phải](#-menu-chuột-phải)** · **[⚡ Turbo](#-engine-turbo-v22)** · **[⏱️ Lịch tự động](#-tự-động-mã-hóa-theo-lịch--gmail)** · **[🛡️ Ransomware](#-về-ransomware)** · **[🔐 Bảo mật](#-ghi-chú-bảo-mật)**
+**[⬇️ Tải bản cài đặt (.exe)](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t)** · **[📦 GitHub](https://github.com/kcydvn-a11y/DNQ_HyperCipher)** · **[✨ Tính năng](#-tính-năng-cốt-lõi)** · **[🖱️ Menu chuột phải](#-menu-chuột-phải)** · **[⚡ Turbo](#-engine-turbo-v22)** · **[⏱️ Lịch tự động](#-tự-động-mã-hóa-theo-lịch--gmail)** · **[🛡️ Ransomware](#-về-ransomware)** · **[🔐 Bảo mật](#-ghi-chú-bảo-mật)**
 
 ![Giao diện chính DNA Hyper Cipher](images/screenshot-main.png)
 
@@ -31,24 +31,9 @@
 - Giấu tên gốc tùy chọn, song ngữ Việt / English, khởi động nhanh, mở được file đời cũ (v14–v21).
 - **Menu chuột phải Windows** — mã hóa nhanh hoặc mã hóa đầy đủ, giải mã trực tiếp file `.dnq`.
 - **Giải mã theo luồng** — tối ưu RAM, xác thực từng khối và giảm tốn thời gian chờ.
-- **Hỗ trợ keyfile trên USB / thiết bị rời** — có thể dùng keyfile tạo sẵn hoặc chọn keyfile lưu trên USB/ổ flash.
 - **Quản lý khóa tách chỗ** — mật khẩu, keyfile và khóa phục hồi có thể lưu/truyền riêng khỏi file `.dnq`.
 - **Chống treo khi chạy lớn** — xử lý theo khối 1 MiB, giới hạn RAM và chia tiến trình theo phần.
 - **Chạy portable** — bản `.exe` phát hành không cần Python hoặc tài khoản.
-
----
-
-## 💾 KHÓA USB & KEYFILE
-
-Keyfile có thể lưu trên USB/ổ flash hoặc ổ rời và dùng chung khi mã hóa và giải mã:
-
-1. Chọn **Chọn keyfile** hoặc tạo keyfile mới trong ứng dụng.
-2. Sao keyfile sang USB/ổ rời và rút thiết bị ra sau khi hoàn tất.
-3. Giữ USB cùng mã `.dnq` để dễ dùng, nhưng nên cất USB tại nơi riêng khi không cần giải mã.
-4. Khi đổi máy, kết nối USB trước và chọn lại đúng file keyfile.
-5. Mã `.dnq` vẫn cần đủ ba thành phần theo cấu hình: mật khẩu, keyfile và khóa phục hồi nếu đã bật.
-
-Không xóa hoặc thay đổi keyfile sau khi mã hóa. Nếu keyfile bị sửa/copy lỗi, các thao tác giải mã có thể thất bại dù mật khẩu đúng.
 
 ---
 
@@ -194,7 +179,7 @@ Làm một lần là đủ; không cần bật lại sau mỗi lần mã hóa.
 
 ## 📥 CÀI ĐẶT & CHẠY
 
-**Exe phát hành:** [DNQ_HyperCipher.exe](https://github.com/kcydvn-a11y/DNQ_HyperCipher/releases/latest/download/DNQ_HyperCipher.exe)
+**Exe phát hành:** [DNQ_HyperCipher.exe](https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t)
 
 Bản phát hành chạy trực tiếp trên Windows 10 / 11 64-bit, không cần cài Python hoặc tài khoản. Dữ liệu mã hóa không cần Internet.
 
