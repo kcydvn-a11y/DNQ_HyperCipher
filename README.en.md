@@ -15,7 +15,7 @@
 
 > DNA-inspired multi-layer design · standard cryptographic core · detect, repair & quarantine · **Turbo streaming engine** for large folders.
 
-**[⬇️ Download the .exe](DNQ_HyperCipher.exe)** · **[✨ Features](#-core-features)** · **[🖱️ Context menu](#-windows-context-menu)** · **[⚡ Turbo](#-turbo-engine-v22)** · **[⏰ Schedule](#-scheduled-auto-encryption--gmail)** · **[🛡️ Ransomware](#-about-ransomware)** · **[🔐 Security](#-security-notes)**
+**[⬇️ Download the .exe](https://github.com/kcydvn-a11y/DNQ_HyperCipher/releases/latest/download/DNQ_HyperCipher.exe)** · **[📦 GitHub Releases](https://github.com/kcydvn-a11y/DNQ_HyperCipher/releases)** · **[✨ Features](#-core-features)** · **[🖱️ Context menu](#-windows-context-menu)** · **[⚡ Turbo](#-turbo-engine-v22)** · **[⏰ Schedule](#-scheduled-auto-encryption--gmail)** · **[🛡️ Ransomware](#-about-ransomware)** · **[🔐 Security](#-security-notes)**
 
 ![DNA Hyper Cipher main window](images/screenshot-main.png)
 
@@ -31,6 +31,24 @@
 - Optional random outer filename, Vietnamese / English UI, fast startup, opens legacy packages (v14–v21).
 - **Windows context menu** — quick encrypt, full encrypt and direct `.dnq` decrypt.
 - **Stream decryption** — bounded RAM, chunk authentication and reduced waiting time.
+- **USB / removable keyfile** — create or select a keyfile stored on USB flash or external storage.
+- **Separate key management** — password, keyfile and recovery key can remain outside the `.dnq` package.
+- **Stable processing for large jobs** — 1 MiB chunks, bounded RAM and part-by-part scheduling.
+- **Portable executable** — the release needs no Python runtime or account.
+
+---
+
+## 💾 USB KEYFILE & REMOVABLE STORAGE
+
+A keyfile can be stored on a USB flash drive or external disk and reused for encryption and decryption:
+
+1. Select **Choose keyfile** or create a new keyfile in the app.
+2. Copy the keyfile to USB/removable storage and disconnect it after the job.
+3. Keep the USB separate from the `.dnq` for stronger key separation, or pair them for convenience.
+4. On another PC, connect the USB first and select the exact keyfile.
+5. The package still requires the enabled key components: password, keyfile and/or recovery key.
+
+Do not modify or delete the keyfile after encryption. A changed or copied keyfile may make decryption fail even if the password is correct.
 
 ---
 
@@ -176,7 +194,7 @@ You only need to do this once; it is not required after every encryption.
 
 ## 📥 INSTALL
 
-**Release executable:** [DNQ_HyperCipher.exe](DNQ_HyperCipher.exe)
+**Release executable:** [DNQ_HyperCipher.exe](https://github.com/kcydvn-a11y/DNQ_HyperCipher/releases/latest/download/DNQ_HyperCipher.exe)
 
 The release runs directly on Windows 10 / 11 64-bit. No Python or account is required. Internet is not required for encrypt/decrypt operations.
 
