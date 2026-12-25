@@ -1,11 +1,11 @@
 {
   "app_id": "DNQ_HyperCipher",
-  "latest_version": "12.5",
+  "latest_version": "12.6",
   "release_date": "2026-12-23",
   "download_url": "https://drive.usercontent.google.com/download?id=1VPBL7JFdhJRiGPGkrM0Nq6xmwCa9XPuy&export=download&confirm=t",
   "announcement": {
-    "title": "DNQ HyperCipher 12.5",
-    "message": "Phiên bản DNQ HyperCipher 12.5.",
+    "title": "DNQ HyperCipher 12.6",
+    "message": "Phiên bản DNQ HyperCipher 12.6.",
     "changelog": [],
     "show_popup": true
   }
